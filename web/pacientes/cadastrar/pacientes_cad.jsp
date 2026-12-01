@@ -4,17 +4,20 @@
     Author     : Kauã Henrique
 --%>
 
-<%@page import="model.Usuarios"%>
-<%@page import="model.DAO.UsuariosDAO"%>
+<%@page import="model.Pacientes"%>
+<%@page import="model.DAO.PacientesDAO"%>
+<%@page import="java.util.Date"%>
+<%@page import="java.text.SimpleDateFormat"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>SAE-CTA - Usuários</title>
+        <link href="../../styles/style.css" rel="stylesheet">
+        <title>SAE-CTA - Pacientes</title>
     </head>
     <body>
-        <h2>Controle de Usuários (CRTL) - CADASTRAR</h2>
+        <h2>Controle de Pacientes (CRTL) - CADASTRAR</h2>
         
         <%
             request.setCharacterEncoding("UTF-8"); 
@@ -24,39 +27,65 @@
             if (cpf != null && cpf.trim().isEmpty()) {
                 cpf = null;
             }
-
-            // Instância objeto
-            Usuarios user = new Usuarios(
-                    0,
-                    request.getParameter("nome"),
-                    cpf,
-                    request.getParameter("email"),
-                    request.getParameter("telefone"),
-                    request.getParameter("login"),
-                    request.getParameter("senha"),
-                    request.getParameter("cargo"),
-                    request.getParameter("status"));
-
-            //SALVAR - GRAVAR
-            UsuariosDAO userDAO = new UsuariosDAO();
-
-            if (userDAO.cadastrar(user) == true) {
-                out.println("<br> <b>Usuário cadastrado com sucesso!!!</b> ");
-            } else {
-                out.println("<br> <b>Usuário NÃO cadastrado! (login ou CPF já existe)</b> ");
+            
+            Date dataNascimento = null;
+            
+            String data = request.getParameter("dataNascimento");
+            
+            if(data != null && !data.isEmpty()){
+                try{
+                    dataNascimento = new SimpleDateFormat("yyyy-MM-dd").parse(data);
+                }catch(Exception e){
+                    System.out.println("Erro na data: " + e);
+                }
             }
 
+            // Instância objeto
+            Pacientes pac = new Pacientes(
+                    0,
+                    request.getParameter("nome"),
+                    request.getParameter("nomeSocial"),
+                    cpf,
+                    dataNascimento,
+                    request.getParameter("sexo"),
+                    request.getParameter("telefone"),
+                    request.getParameter("email"),
+                    request.getParameter("endereco"),
+                    request.getParameter("cidade")
+            );
+
+            //SALVAR - GRAVAR
+            PacientesDAO pacDAO = new PacientesDAO();
+
+            try {
+                if (pacDAO.cadastrar(pac)) {
+                    out.println("<br><b>Paciente cadastrado com sucesso!!!</b>");
+                } else {
+                    out.println("<br><b>Erro ao cadastrar o paciente. Verifique o log do servidor.</b>");
+                }
+            } catch (IllegalStateException e) {
+                out.println("<br><b>Paciente NÃO cadastrado! CPF já existe.</b>");
+            }
+            
+            SimpleDateFormat fmtData     = new SimpleDateFormat("dd/MM/yyyy");
+            SimpleDateFormat fmtDataHora = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+
             // Saída / Processamento (a senha não é exibida)
-            out.println("<br><br> <b>Nome.....:</b> " + user.getNome());
-            out.println("<br> <b>CPF......:</b> " + (user.getCpf() == null ? "" : user.getCpf()));
-            out.println("<br> <b>E-mail...:</b> " + user.getEmail());
-            out.println("<br> <b>Telefone.:</b> " + user.getTelefone());
-            out.println("<br> <b>Login....:</b> " + user.getLogin());
-            out.println("<br> <b>Cargo....:</b> " + user.getCargo());
-            out.println("<br> <b>Status...:</b> " + user.getStatus());
+            out.println("<br><br> <b>Nome.....:</b> " + pac.getNome());
+            out.println("<br><br> <b>Nome Social.....:</b> " + pac.getNomeSocial());
+            out.println("<br><br> <b>CPF.....:</b> " + pac.getCpf());
+            out.println("<br><br> <b>Data de Nascimento.....:</b> "
+                + (pac.getDataNascimento() == null ? "" : fmtData.format(pac.getDataNascimento())));
+            out.println("<br><br> <b>Sexo.....:</b> " + pac.getSexo());
+            out.println("<br><br> <b>Telefone.....:</b> " + pac.getTelefone());
+            out.println("<br><br> <b>E-mail.....:</b> " + pac.getEmail());
+            out.println("<br><br> <b>Endereço.....:</b> " + pac.getEndereco());
+            out.println("<br><br> <b>Cidade.....:</b> " + pac.getCidade());
+            out.println("<br><br> <b>Data do Cadastro.....:</b> "
+                + (pac.getDataCadastro() == null ? "" : fmtDataHora.format(pac.getDataCadastro())));
         %>
         
-        <p> <a href="index.html">Cadastrar outro usuário</a> | <a href="../index.html">Menu de Usuários</a> </p>
+        <p> <a href="index.html">Cadastrar outro paciente</a> | <a href="../index.html">Menu de Pacientes</a> </p>
         
     </body>
 </html>
