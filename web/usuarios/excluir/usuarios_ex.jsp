@@ -4,14 +4,37 @@
     Author     : Kauã Henrique
 --%>
 
+<%@page import="model.DAO.UsuariosDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
+        <title>SAE-CTA - Excluir Usuário</title>
     </head>
     <body>
-        <h1>Hello World!</h1>
+        <h2>Controle de Usuários (CRTL) - EXCLUIR</h2>
+
+        <%
+            request.setCharacterEncoding("UTF-8"); 
+
+            // Entrada
+            int id = Integer.parseInt(request.getParameter("id_usuario"));
+
+            // Apagar Id
+            UsuariosDAO userDAO = new UsuariosDAO();
+
+            if (userDAO.excluir(id) == true) {
+                out.println("<br> <b>Usuário excluído com sucesso!!!</b> ");
+            } else {
+                out.println("<br> <b>Usuário NÃO excluído.</b> ");
+                out.println("<br> O id pode não existir, ou o usuário já possui atendimentos registrados.");
+            }
+        %>
+
+        <p>
+            <a href="index.html">Excluir outro usuário</a> |
+            <a href="../index.html">Menu de Usuários</a>
+        </p>
     </body>
 </html>

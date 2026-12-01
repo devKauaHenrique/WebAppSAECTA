@@ -205,7 +205,7 @@ public class UsuariosDAO {
 
         try {
             conexao = ConectaBanco.conectar();
-            String sql = "SELECT * FROM usuarios ORDER BY nome";
+            String sql = "SELECT * FROM usuarios ORDER BY id_usuario";
 
             PreparedStatement pstm = conexao.prepareStatement(sql);
             ResultSet rs = pstm.executeQuery(); // SELECT

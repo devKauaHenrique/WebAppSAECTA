@@ -17,6 +17,7 @@
         <h2>Controle de Usuários (CRTL) - ALTERAR</h2>
         
         <%
+        request.setCharacterEncoding("UTF-8");
         
         // CPF vazio vira NULL
         String cpf = request.getParameter("cpf");
