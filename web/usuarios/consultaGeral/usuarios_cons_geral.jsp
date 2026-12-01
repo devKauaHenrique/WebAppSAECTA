@@ -14,6 +14,7 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <link href="../../styles/style.css" rel="stylesheet">
         <title>SAE-CTA - Listar Usuários</title>
     </head>
     <body>

@@ -11,6 +11,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>SAE-CTA - Excluir Usuário</title>
+        <link href="../../styles/style.css" rel="stylesheet">
     </head>
     <body>
         <h2>Controle de Usuários (CRTL) - EXCLUIR</h2>
