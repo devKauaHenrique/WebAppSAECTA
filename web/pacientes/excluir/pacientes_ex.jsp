@@ -1,6 +1,5 @@
 <%-- 
-    Document   : usuarios_cad
-    Created on : 30 de nov. de 2026, 16:24:56
+    Document   : pacientes_ex
     Author     : Kauã Henrique
 --%>
 
@@ -10,32 +9,40 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>SAE-CTA - Excluir Paciente</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="../../styles/style.css" rel="stylesheet">
+        <title>SAE-CTA - Excluir Paciente</title>
     </head>
     <body>
-        <h2>Controle de Pacientes (CRTL) - EXCLUIR</h2>
+        <div class="container">
+            <h2>Excluir Paciente</h2>
 
         <%
-            request.setCharacterEncoding("UTF-8"); 
+            request.setCharacterEncoding("UTF-8");
 
             // Entrada
             int id = Integer.parseInt(request.getParameter("id_paciente"));
 
-            // Apagar Id
+            // Apagar pelo ID
             PacientesDAO pacDAO = new PacientesDAO();
 
-            if (pacDAO.excluir(id) == true) {
-                out.println("<br> <b>Paciente excluído com sucesso!!!</b> ");
+            if (pacDAO.excluir(id)) {
+        %>
+            <div class="mensagem mensagem-sucesso">Paciente excluído com sucesso!</div>
+        <%
             } else {
-                out.println("<br> <b>Paciente NÃO excluído.</b> ");
-                out.println("<br> O id pode não existir, ou o paciente já possui atendimentos registrados.");
+        %>
+            <div class="mensagem mensagem-erro">
+                Paciente não excluído. O ID pode não existir, ou o paciente já possui atendimentos registrados.
+            </div>
+        <%
             }
         %>
 
-        <p>
-            <a href="index.html">Excluir outro paciente</a> |
-            <a href="../index.html">Menu de Pacientes</a>
-        </p>
+            <div class="acoes">
+                <a href="index.html" class="botao botao-primario">Excluir outro paciente</a>
+                <a href="../index.html" class="botao botao-secundario">Menu de Pacientes</a>
+            </div>
+        </div>
     </body>
 </html>

@@ -1,41 +1,68 @@
 <%-- 
-    Document   : usuarios_cad
-    Created on : 30 de nov. de 2026, 16:24:56
+    Document   : usuarios_ex
     Author     : Kauã Henrique
 --%>
 
+<%@page import="model.Usuarios"%>
 <%@page import="model.DAO.UsuariosDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>SAE-CTA - Excluir Usuário</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="../../styles/style.css" rel="stylesheet">
+        <title>SAE-CTA - Excluir Usuário</title>
     </head>
     <body>
-        <h2>Controle de Usuários (CRTL) - EXCLUIR</h2>
+        <div class="container">
+            <h2>Excluir Usuário</h2>
 
         <%
-            request.setCharacterEncoding("UTF-8"); 
+            request.setCharacterEncoding("UTF-8");
 
             // Entrada
             int id = Integer.parseInt(request.getParameter("id_usuario"));
 
-            // Apagar Id
-            UsuariosDAO userDAO = new UsuariosDAO();
+            // Quem está logado não pode excluir a si mesmo
+            Usuarios logado = (Usuarios) session.getAttribute("usuarioLogado");
+            boolean proprioUsuario = logado != null && logado.getIdUsuario() == id;
 
-            if (userDAO.excluir(id) == true) {
-                out.println("<br> <b>Usuário excluído com sucesso!!!</b> ");
+            // Apagar pelo ID
+            boolean excluiu = false;
+            if (!proprioUsuario) {
+                UsuariosDAO userDAO = new UsuariosDAO();
+                excluiu = userDAO.excluir(id);
+            }
+
+            if (proprioUsuario) {
+        %>
+            <div class="mensagem mensagem-aviso">
+                Você não pode excluir o usuário com o qual está logado.
+            </div>
+        <%
+            } else if (excluiu) {
+        %>
+            <div class="mensagem mensagem-sucesso">Usuário excluído com sucesso!</div>
+        <%
             } else {
-                out.println("<br> <b>Usuário NÃO excluído.</b> ");
-                out.println("<br> O id pode não existir, ou o usuário já possui atendimentos registrados.");
+        %>
+            <div class="mensagem mensagem-erro">
+                Usuário não excluído. O ID pode não existir, ou o usuário já possui atendimentos registrados.
+                Nesse caso, altere o status dele para Inativo.
+            </div>
+        <%
             }
         %>
 
-        <p>
-            <a href="index.html">Excluir outro usuário</a> |
-            <a href="../index.html">Menu de Usuários</a>
-        </p>
+            <div class="acoes">
+            <% if (excluiu) { %>
+                <a href="index.html" class="botao botao-primario">Excluir outro usuário</a>
+            <% } else { %>
+                <a href="index.html" class="botao botao-primario">Tentar outro ID</a>
+            <% } %>
+                <a href="../index.html" class="botao botao-secundario">Menu de Usuários</a>
+            </div>
+        </div>
     </body>
 </html>

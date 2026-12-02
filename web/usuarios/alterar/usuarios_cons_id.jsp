@@ -1,6 +1,5 @@
 <%-- 
     Document   : usuarios_cons_id
-    Created on : 30 de nov. de 2026, 17:21:46
     Author     : Kauã Henrique
 --%>
 
@@ -11,90 +10,105 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="../../styles/style.css" rel="stylesheet">
         <title>SAE-CTA - Alterar Usuário</title>
     </head>
     <body>
-        <h2>Controle de Usuários (ALTERAR)</h2>
-        
+        <div class="container medio">
+            <h2>Alterar Usuário</h2>
+
         <%
             try {
             int id = Integer.parseInt(request.getParameter("id_usuario"));
 
             UsuariosDAO userDAO = new UsuariosDAO();
-
             Usuarios user = userDAO.consultarId(id);
 
-            // Verifica se encontrou o usuário
-            if (user.getIdUsuario() == 0) {
+            // Verifica se encontrou o usuário (null = erro de banco)
+            if (user == null || user.getIdUsuario() == 0) {
         %>
-        
-        <h3>Usuário não encontrado!</h3>
-        <p><a href="index.html">Pesquisar novamente</a></p>
+
+            <div class="mensagem mensagem-erro">Usuário não encontrado.</div>
+            <div class="acoes">
+                <a href="index.html" class="botao botao-secundario">Pesquisar novamente</a>
+            </div>
 
         <%
             } else {
         %>
 
-        <form method="post" action="usuarios_alt.jsp">
-            <!-- ID escondido para o UPDATE -->
-            <input type="hidden" name="id_usuario" value="<%= user.getIdUsuario() %>">
-            <p> Nome:
-                <input type="text" name="nome" value="<%= user.getNome() %>" required>
-            </p>
+            <form method="post" action="usuarios_alt.jsp" class="formulario">
+                <!-- ID escondido para o UPDATE -->
+                <input type="hidden" name="id_usuario" value="<%= user.getIdUsuario() %>">
 
-            <p> CPF:
-                <input type="text" name="cpf" value="<%= user.getCpf() == null ? "" : user.getCpf() %>">
-            </p>
+                <div class="grupo grupo-cheio">
+                    <label for="nome">Nome <span class="obrigatorio">*</span></label>
+                    <input type="text" id="nome" name="nome" class="campo" maxlength="100"
+                           value="<%= user.getNome() %>" required>
+                </div>
 
-            <p> E-mail:
-                <input type="email" name="email" value="<%= user.getEmail() == null ? "" : user.getEmail() %>">
-            </p>
+                <div class="grupo">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" name="cpf" class="campo" maxlength="14" inputmode="numeric"
+                           value="<%= user.getCpf() == null ? "" : user.getCpf() %>">
+                </div>
 
-            <p> Telefone:
-                <input type="text" name="telefone" value="<%= user.getTelefone() == null ? "" : user.getTelefone() %>">
-            </p>
+                <div class="grupo">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" class="campo" maxlength="20"
+                           value="<%= user.getTelefone() == null ? "" : user.getTelefone() %>">
+                </div>
 
-            <p> Login:
-                <input type="text" name="login" value="<%= user.getLogin() %>" required>
-            </p>
+                <div class="grupo grupo-cheio">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" class="campo" maxlength="100"
+                           value="<%= user.getEmail() == null ? "" : user.getEmail() %>">
+                </div>
 
-            <p> Nova senha:
-                <input type="password" name="senha" placeholder="Deixe vazio para manter a atual">
-            </p>
+                <div class="grupo">
+                    <label for="login">Login <span class="obrigatorio">*</span></label>
+                    <input type="text" id="login" name="login" class="campo" maxlength="50" autocomplete="off"
+                           value="<%= user.getLogin() %>" required>
+                </div>
 
-            <p> Cargo:
-                <select name="cargo">
-                    <option value="DIRETOR" <%= "DIRETOR".equals(user.getCargo()) ? "selected" : "" %>> Diretor </option>
-                    <option value="ADMINISTRATIVO" <%= "ADMINISTRATIVO".equals(user.getCargo()) ? "selected" : "" %>> Administrativo </option>
-                    <option value="ENFERMEIRO" <%= "ENFERMEIRO".equals(user.getCargo()) ? "selected" : "" %>> Enfermeiro </option>
-                    <option value="MEDICO" <%= "MEDICO".equals(user.getCargo()) ? "selected" : "" %>> Médico </option>
-                </select>
-            </p>
+                <div class="grupo">
+                    <label for="senha">Nova senha</label>
+                    <input type="password" id="senha" name="senha" class="campo" autocomplete="new-password"
+                           placeholder="Deixe vazio para manter a atual">
+                </div>
 
-            <p> Status:
-                <select name="status">
-                    <option value="ATIVO" <%= "ATIVO".equals(user.getStatus()) ? "selected" : "" %>> Ativo </option> 
-                    <option value="INATIVO" <%= "INATIVO".equals(user.getStatus()) ? "selected" : "" %>> Inativo </option>
-                </select>
-            </p>
+                <div class="grupo">
+                    <label for="cargo">Cargo</label>
+                    <select id="cargo" name="cargo" class="campo">
+                        <option value="DIRETOR" <%= "DIRETOR".equals(user.getCargo()) ? "selected" : "" %>>Diretor</option>
+                        <option value="ADMINISTRATIVO" <%= "ADMINISTRATIVO".equals(user.getCargo()) ? "selected" : "" %>>Administrativo</option>
+                        <option value="ENFERMEIRO" <%= "ENFERMEIRO".equals(user.getCargo()) ? "selected" : "" %>>Enfermeiro</option>
+                        <option value="MEDICO" <%= "MEDICO".equals(user.getCargo()) ? "selected" : "" %>>Médico</option>
+                    </select>
+                </div>
 
-            <p>
-                <input type="submit" value="Salvar Alterações">
-                <input type="reset" value="Limpar">
-            </p>
-        </form>
+                <div class="grupo">
+                    <label for="status">Status</label>
+                    <select id="status" name="status" class="campo">
+                        <option value="ATIVO" <%= "ATIVO".equals(user.getStatus()) ? "selected" : "" %>>Ativo</option>
+                        <option value="INATIVO" <%= "INATIVO".equals(user.getStatus()) ? "selected" : "" %>>Inativo</option>
+                    </select>
+                </div>
+
+                <p class="formulario-nota">
+                    Usuário nº <b><%= user.getIdUsuario() %></b> · <span class="obrigatorio">*</span> Campo obrigatório
+                </p>
+
+                <div class="acoes">
+                    <input type="submit" value="Salvar alterações" class="botao botao-primario">
+                    <input type="reset" value="Desfazer" class="botao botao-secundario">
+                </div>
+            </form>
 
         <%
             }
 
         } catch(Exception ex) {
-            out.println("<h3>Erro: " + ex + "</h3>");
-        }
         %>
-
-        <p>
-            <a href="index.html">Voltar</a>
-        </p>
-    </body>
-</html>
+            <div class="mensagem mensagem-erro">Erro:

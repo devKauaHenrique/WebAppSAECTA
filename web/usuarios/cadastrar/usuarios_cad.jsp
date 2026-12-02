@@ -1,6 +1,5 @@
 <%-- 
     Document   : usuarios_cad
-    Created on : 30 de nov. de 2026, 16:24:56
     Author     : Kauã Henrique
 --%>
 
@@ -11,14 +10,16 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="../../styles/style.css" rel="stylesheet">
-        <title>SAE-CTA - Usuários</title>
+        <title>SAE-CTA - Cadastrar Usuário</title>
     </head>
     <body>
-        <h2>Controle de Usuários (CRTL) - CADASTRAR</h2>
-        
+        <div class="container medio">
+            <h2>Cadastrar Usuário</h2>
+
         <%
-            request.setCharacterEncoding("UTF-8"); 
+            request.setCharacterEncoding("UTF-8");
 
             // CPF vazio vira NULL
             String cpf = request.getParameter("cpf");
@@ -38,26 +39,56 @@
                     request.getParameter("cargo"),
                     request.getParameter("status"));
 
-            //SALVAR - GRAVAR
+            // SALVAR - GRAVAR
             UsuariosDAO userDAO = new UsuariosDAO();
+            boolean cadastrou = userDAO.cadastrar(user);
 
-            if (userDAO.cadastrar(user) == true) {
-                out.println("<br> <b>Usuário cadastrado com sucesso!!!</b> ");
-            } else {
-                out.println("<br> <b>Usuário NÃO cadastrado! (login ou CPF já existe)</b> ");
-            }
-
-            // Saída / Processamento (a senha não é exibida)
-            out.println("<br><br> <b>Nome.....:</b> " + user.getNome());
-            out.println("<br> <b>CPF......:</b> " + (user.getCpf() == null ? "" : user.getCpf()));
-            out.println("<br> <b>E-mail...:</b> " + user.getEmail());
-            out.println("<br> <b>Telefone.:</b> " + user.getTelefone());
-            out.println("<br> <b>Login....:</b> " + user.getLogin());
-            out.println("<br> <b>Cargo....:</b> " + user.getCargo());
-            out.println("<br> <b>Status...:</b> " + user.getStatus());
+            if (cadastrou) {
         %>
-        
-        <p> <a href="index.html">Cadastrar outro usuário</a> | <a href="../index.html">Menu de Usuários</a> </p>
-        
+            <div class="mensagem mensagem-sucesso">Usuário cadastrado com sucesso!</div>
+        <%
+            } else {
+        %>
+            <div class="mensagem mensagem-erro">
+                Usuário não cadastrado. O login ou o CPF informado já existe.
+            </div>
+        <%
+            }
+        %>
+
+            <%-- A senha não é exibida --%>
+            <dl class="dados">
+                <dt>Nome</dt>
+                <dd><%= user.getNome() %></dd>
+
+                <dt>CPF</dt>
+                <dd><%= user.getCpf() == null ? "—" : user.getCpf() %></dd>
+
+                <dt>E-mail</dt>
+                <dd><%= user.getEmail() == null || user.getEmail().isEmpty() ? "—" : user.getEmail() %></dd>
+
+                <dt>Telefone</dt>
+                <dd><%= user.getTelefone() == null || user.getTelefone().isEmpty() ? "—" : user.getTelefone() %></dd>
+
+                <dt>Login</dt>
+                <dd><%= user.getLogin() %></dd>
+
+                <dt>Cargo</dt>
+                <dd><%= user.getCargo() == null ? "—" : user.getCargo() %></dd>
+
+                <dt>Status</dt>
+                <dd><%= user.getStatus() == null ? "—" : user.getStatus() %></dd>
+            </dl>
+
+            <div class="acoes">
+            <% if (cadastrou) { %>
+                <a href="index.html" class="botao botao-primario">Cadastrar outro usuário</a>
+                <a href="../index.html" class="botao botao-secundario">Menu de Usuários</a>
+            <% } else { %>
+                <a href="javascript:history.back()" class="botao botao-primario">Voltar e corrigir</a>
+                <a href="../index.html" class="botao botao-secundario">Menu de Usuários</a>
+            <% } %>
+            </div>
+        </div>
     </body>
 </html>

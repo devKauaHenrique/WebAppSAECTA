@@ -1,6 +1,5 @@
 <%-- 
-    Document   : usuarios_cons_id
-    Created on : 30 de nov. de 2026, 17:21:46
+    Document   : pacientes_cons_id
     Author     : Kauã Henrique
 --%>
 
@@ -12,12 +11,14 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="../../styles/style.css" rel="stylesheet">
         <title>SAE-CTA - Alterar Paciente</title>
     </head>
     <body>
-        <h2>Controle de Pacientes (ALTERAR)</h2>
-        
+        <div class="container medio">
+            <h2>Alterar Paciente</h2>
+
         <%
             try {
             int id = Integer.parseInt(request.getParameter("id_paciente"));
@@ -25,82 +26,107 @@
             PacientesDAO pacDAO = new PacientesDAO();
             Pacientes pac = pacDAO.consultarId(id);
 
-            // Verifica se encontrou o usuário
             if (pac == null || pac.getIdPaciente() == 0) {
         %>
-        
-        <h3>Paciente não encontrado!</h3>
-        <p><a href="index.html">Pesquisar novamente</a></p>
+
+            <div class="mensagem mensagem-erro">Paciente não encontrado.</div>
+            <div class="acoes">
+                <a href="index.html" class="botao botao-secundario">Pesquisar novamente</a>
+            </div>
 
         <%
             } else {
+                // O input type="date" exige o formato yyyy-MM-dd
                 String nascimento = pac.getDataNascimento() == null ? ""
                         : new SimpleDateFormat("yyyy-MM-dd").format(pac.getDataNascimento());
                 String cadastro = pac.getDataCadastro() == null ? ""
                         : new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(pac.getDataCadastro());
         %>
 
-        <form method="post" action="pacientes_alt.jsp">
-            <!-- ID escondido para o UPDATE -->
-            <input type="hidden" name="id_paciente" value="<%= pac.getIdPaciente() %>">
-            <p> Nome:
-                <input type="text" name="nome" value="<%= pac.getNome() %>" required>
-            </p>
-            
-            <p> Nome Social:
-                <input type="text" name="nomeSocial" value="<%= pac.getNomeSocial() %>">
-            </p>
+            <form method="post" action="pacientes_alt.jsp" class="formulario">
+                <!-- ID escondido para o UPDATE -->
+                <input type="hidden" name="id_paciente" value="<%= pac.getIdPaciente() %>">
 
-            <p> CPF:
-                <input type="text" name="cpf" value="<%= pac.getCpf() == null ? "" : pac.getCpf() %>">
-            </p>
-            
-            <p> Data de Nascimento:
-                <input type="date" name="dataNascimento" value="<%= nascimento %>">
-            </p>
-            
-            <p> Sexo:
-                <select name="sexo">
-                    <option value="MASCULINO" <%= "MASCULINO".equals(pac.getSexo()) ? "selected" : "" %>> Masculino </option>
-                    <option value="FEMININO" <%= "FEMININO".equals(pac.getSexo()) ? "selected" : "" %>> Feminino </option>
-                    <option value="OUTRO" <%= "OUTRO".equals(pac.getSexo()) ? "selected" : "" %>> Outro </option>
-                </select>
-            </p>
-            
-            <p> Telefone:
-                <input type="text" name="telefone" value="<%= pac.getTelefone() == null ? "" : pac.getTelefone() %>">
-            </p>
+                <div class="grupo grupo-cheio">
+                    <label for="nome">Nome <span class="obrigatorio">*</span></label>
+                    <input type="text" id="nome" name="nome" class="campo" maxlength="100"
+                           value="<%= pac.getNome() %>" required>
+                </div>
 
-            <p> E-mail:
-                <input type="email" name="email" value="<%= pac.getEmail() == null ? "" : pac.getEmail() %>">
-            </p>
+                <div class="grupo grupo-cheio">
+                    <label for="nomeSocial">Nome social</label>
+                    <input type="text" id="nomeSocial" name="nomeSocial" class="campo" maxlength="100"
+                           value="<%= pac.getNomeSocial() == null ? "" : pac.getNomeSocial() %>">
+                </div>
 
-            <p> Endereço:
-                <input type="text" name="endereco" value="<%= pac.getEndereco() == null ? "" : pac.getEndereco() %>">
-            </p>
+                <div class="grupo">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" name="cpf" class="campo" maxlength="14" inputmode="numeric"
+                           value="<%= pac.getCpf() == null ? "" : pac.getCpf() %>">
+                </div>
 
-            <p> Cidade:
-                <input type="text" name="cidade" value="<%= pac.getCidade() == null ? "" : pac.getCidade() %>">
-            </p>
+                <div class="grupo">
+                    <label for="dataNascimento">Data de nascimento</label>
+                    <input type="date" id="dataNascimento" name="dataNascimento" class="campo campo-data"
+                           value="<%= nascimento %>">
+                </div>
 
-            <p> Data do Cadastro: <b><%= cadastro %></b> </p>
+                <div class="grupo">
+                    <label for="sexo">Sexo</label>
+                    <select id="sexo" name="sexo" class="campo">
+                        <option value="MASCULINO" <%= "MASCULINO".equalsIgnoreCase(pac.getSexo()) ? "selected" : "" %>>Masculino</option>
+                        <option value="FEMININO" <%= "FEMININO".equalsIgnoreCase(pac.getSexo()) ? "selected" : "" %>>Feminino</option>
+                        <option value="OUTRO" <%= "OUTRO".equalsIgnoreCase(pac.getSexo()) ? "selected" : "" %>>Outro</option>
+                    </select>
+                </div>
 
-            <p>
-                <input type="submit" value="Salvar Alterações">
-                <input type="reset" value="Limpar">
-            </p>
-        </form>
+                <div class="grupo">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" class="campo" maxlength="20"
+                           value="<%= pac.getTelefone() == null ? "" : pac.getTelefone() %>">
+                </div>
+
+                <div class="grupo grupo-cheio">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" class="campo" maxlength="100"
+                           value="<%= pac.getEmail() == null ? "" : pac.getEmail() %>">
+                </div>
+
+                <div class="grupo grupo-cheio">
+                    <label for="endereco">Endereço</label>
+                    <input type="text" id="endereco" name="endereco" class="campo" maxlength="150"
+                           value="<%= pac.getEndereco() == null ? "" : pac.getEndereco() %>">
+                </div>
+
+                <div class="grupo grupo-cheio">
+                    <label for="cidade">Cidade</label>
+                    <input type="text" id="cidade" name="cidade" class="campo" maxlength="100"
+                           value="<%= pac.getCidade() == null ? "" : pac.getCidade() %>">
+                </div>
+
+                <p class="formulario-nota">
+                    Paciente nº <b><%= pac.getIdPaciente() %></b> · cadastrado em <b><%= cadastro %></b>
+                </p>
+
+                <div class="acoes">
+                    <input type="submit" value="Salvar alterações" class="botao botao-primario">
+                    <input type="reset" value="Desfazer" class="botao botao-secundario">
+                </div>
+            </form>
 
         <%
             }
 
         } catch(Exception ex) {
-            out.println("<h3>Erro: " + ex + "</h3>");
+        %>
+            <div class="mensagem mensagem-erro">Erro: <%= ex %></div>
+        <%
         }
         %>
 
-        <p>
-            <a href="index.html">Voltar</a>
-        </p>
+            <div class="menu-voltar">
+                <a href="index.html">← Voltar à pesquisa</a>
+            </div>
+        </div>
     </body>
 </html>

@@ -8,26 +8,24 @@
     </head>
     <body>
         <div class="container">
-            <h2>Controle de Pacientes (ALTERAR)</h2>
+            <h2>Alterar Paciente</h2>
 
-            <form method="post" action="pacientes_cons_id.jsp">
+            <form method="post" action="pacientes_cons_id.jsp" class="formulario formulario-simples">
 
-                <p>
-                    ID do Paciente
-                    <input type="number" name="id_paciente" required>
-                </p>
+                <div class="grupo">
+                    <label for="id_paciente">ID do paciente</label>
+                    <input type="number" id="id_paciente" name="id_paciente" class="campo" min="1" autofocus required>
+                </div>
 
-                <p>
-                    <input type="submit" value="Pesquisar">
-                    <input type="reset" value="Limpar">
-                </p>
-
+                <div class="acoes">
+                    <input type="submit" value="Pesquisar" class="botao botao-primario">
+                    <input type="reset" value="Limpar" class="botao botao-secundario">
+                </div>
             </form>
 
-            <p>
-                <a href="../index.html">Voltar ao menu</a>
-            </p>
-            
+            <div class="menu-voltar">
+                <a href="../index.html">← Voltar ao menu</a>
+            </div>
         </div>
     </body>
 </html>

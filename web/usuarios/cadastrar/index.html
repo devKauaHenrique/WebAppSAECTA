@@ -7,34 +7,70 @@
         <title>SAE-CTA - Usuários</title>
     </head>
     <body>
-        <div class="container">
-            <h2>Controle de Usuários (CADASTRAR)</h2>
-            <form method="post" action="usuarios_cad.jsp">
-                <p>Nome <input type="text" name="nome" required> </p>
-                <p>CPF <input type="text" name="cpf" placeholder="000.000.000-00"> </p>
-                <p>E-mail <input type="email" name="email"> </p>
-                <p>Telefone <input type="text" name="telefone"> </p>
-                <p>Login <input type="text" name="login" required> </p>
-                <p>Senha <input type="password" name="senha" required> </p>
-                <p>Cargo
-                    <select name="cargo">
+        <div class="container medio">
+            <h2>Cadastrar Usuário</h2>
+
+            <form method="post" action="usuarios_cad.jsp" class="formulario">
+
+                <div class="grupo grupo-cheio">
+                    <label for="nome">Nome <span class="obrigatorio">*</span></label>
+                    <input type="text" id="nome" name="nome" class="campo" maxlength="100" required>
+                </div>
+
+                <div class="grupo">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" name="cpf" class="campo" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+                </div>
+
+                <div class="grupo">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" class="campo" placeholder="(11) 90000-0000" maxlength="20">
+                </div>
+
+                <div class="grupo grupo-cheio">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" class="campo" placeholder="nome@exemplo.com" maxlength="100">
+                </div>
+
+                <div class="grupo">
+                    <label for="login">Login <span class="obrigatorio">*</span></label>
+                    <input type="text" id="login" name="login" class="campo" maxlength="50" autocomplete="off" required>
+                </div>
+
+                <div class="grupo">
+                    <label for="senha">Senha <span class="obrigatorio">*</span></label>
+                    <input type="password" id="senha" name="senha" class="campo" autocomplete="new-password" required>
+                </div>
+
+                <div class="grupo">
+                    <label for="cargo">Cargo</label>
+                    <select id="cargo" name="cargo" class="campo">
                         <option value="DIRETOR">Diretor</option>
                         <option value="ADMINISTRATIVO">Administrativo</option>
                         <option value="ENFERMEIRO">Enfermeiro</option>
                         <option value="MEDICO">Médico</option>
                     </select>
-                </p>
-                <p>Status
-                    <select name="status">
+                </div>
+
+                <div class="grupo">
+                    <label for="status">Status</label>
+                    <select id="status" name="status" class="campo">
                         <option value="ATIVO">Ativo</option>
                         <option value="INATIVO">Inativo</option>
                     </select>
-                </p>
-                <p> <input type="submit" value="Processar">
-                    <input type="reset" value="Limpar">
-                </p>
+                </div>
+
+                <p class="formulario-nota"><span class="obrigatorio">*</span> Campo obrigatório</p>
+
+                <div class="acoes">
+                    <input type="submit" value="Cadastrar" class="botao botao-primario">
+                    <input type="reset" value="Limpar" class="botao botao-secundario">
+                </div>
             </form>
-            <p> <a href="../index.html">Voltar ao menu</a> </p>
+
+            <div class="menu-voltar">
+                <a href="../index.html">← Voltar ao menu</a>
+            </div>
         </div>
     </body>
 </html>

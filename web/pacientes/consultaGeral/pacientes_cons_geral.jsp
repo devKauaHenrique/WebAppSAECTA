@@ -1,12 +1,10 @@
 <%-- 
-    Document   : usuarios_cad
-    Created on : 30 de nov. de 2026, 16:24:56
+    Document   : pacientes_cons_geral
     Author     : Kauã Henrique
 --%>
 
 <%@page import="java.util.List"%>
 <%@page import="java.util.ArrayList"%>
-<%@page import="java.util.Date"%>
 <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="model.Pacientes"%>
 <%@page import="model.DAO.PacientesDAO"%>
@@ -15,64 +13,120 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="../../styles/style.css" rel="stylesheet">
         <title>SAE-CTA - Listar Pacientes</title>
     </head>
     <body>
-        <h2>Controle de Pacientes (CRTL) - Consulta Geral (Lista / Linhas)</h2>
+        <div class="container largo">
+            <h2>Pacientes cadastrados</h2>
         <%
             request.setCharacterEncoding("UTF-8"); //Encoding "UTF-8"
 
-            List<Pacientes> lista = new ArrayList<>();
-
-            //Consultar geral
+            // Consultar geral
             PacientesDAO pacDAO = new PacientesDAO();
-
-            // Instância obj.
-            lista = pacDAO.consultaGeral();
+            List<Pacientes> lista = pacDAO.consultaGeral();
 
             // Formatos de data
             SimpleDateFormat fmtData     = new SimpleDateFormat("dd/MM/yyyy");
             SimpleDateFormat fmtDataHora = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
-        %>
-        <table border="1">
-            <tr>
-                <th>Id.</th>
-                <th>Nome</th>
-                <th>Nome Social</th>
-                <th>CPF</th>
-                <th>Data de Nascimento</th>
-                <th>Sexo</th>
-                <th>Telefone</th>
-                <th>E-mail</th>
-                <th>Endereço</th>
-                <th>Cidade</th>
-                <th>Data do Cadastro</th>
-            </tr>
-        <%
+            SimpleDateFormat fmtHora = new SimpleDateFormat("HH:mm");
+
             // lista é null se o banco deu erro (ver Output do NetBeans)
-            if (lista != null) {
-                for (int i = 0; i <= lista.size() - 1; i++) {
+            if (lista == null) {
         %>
-            <tr>
-                <td><%= lista.get(i).getIdPaciente() %></td>
-                <td><%= lista.get(i).getNome() %></td>
-                <td><%= lista.get(i).getNomeSocial() == null ? "" : lista.get(i).getNomeSocial() %></td>
-                <td><%= lista.get(i).getCpf() == null ? "" : lista.get(i).getCpf() %></td>
-                <td><%= lista.get(i).getDataNascimento() == null ? "" : fmtData.format(lista.get(i).getDataNascimento()) %></td>
-                <td><%= lista.get(i).getSexo() == null ? "" : lista.get(i).getSexo() %></td>
-                <td><%= lista.get(i).getTelefone() == null ? "" : lista.get(i).getTelefone() %></td>
-                <td><%= lista.get(i).getEmail() == null ? "" : lista.get(i).getEmail() %></td>
-                <td><%= lista.get(i).getEndereco() == null ? "" : lista.get(i).getEndereco() %></td>
-                <td><%= lista.get(i).getCidade() == null ? "" : lista.get(i).getCidade() %></td>
-                <td><%= lista.get(i).getDataCadastro() == null ? "" : fmtDataHora.format(lista.get(i).getDataCadastro()) %></td>
-            </tr>
+            <div class="mensagem mensagem-erro">
+                Não foi possível carregar os pacientes. Verifique a conexão com o banco de dados.
+            </div>
         <%
-                }
+            } else if (lista.isEmpty()) {
+        %>
+            <div class="vazio">
+                <p>Nenhum paciente cadastrado ainda.</p>
+                <a href="../cadastrar/index.html" class="botao botao-primario">Cadastrar o primeiro paciente</a>
+            </div>
+        <%
+            } else {
+        %>
+            <div class="barra-lista">
+                <span class="contagem">
+                    <b><%= lista.size() %></b> <%= lista.size() == 1 ? "paciente cadastrado" : "pacientes cadastrados" %>
+                </span>
+                <a href="../cadastrar/index.html" class="botao botao-primario">+ Novo paciente</a>
+            </div>
+
+            <div class="tabela-rolagem">
+    <table>
+        <tr>
+            <th>Id.</th>
+            <th>Paciente</th>
+            <th>CPF</th>
+            <th>Nascimento</th>
+            <th>Contato</th>
+            <th>Endereço</th>
+            <th>Cadastro</th>
+            <th>Ações</th>
+        </tr>
+    <%
+        for (Pacientes p : lista) {
+
+            // CPF salvo só com números vira 000.000.000-00 na tela
+            String cpfExib = p.getCpf() == null ? "" : p.getCpf();
+            if (cpfExib.matches("\\d{11}")) {
+                cpfExib = cpfExib.substring(0, 3) + "." + cpfExib.substring(3, 6) + "."
+                        + cpfExib.substring(6, 9) + "-" + cpfExib.substring(9);
+            }
+    %>
+        <tr>
+            <td class="col-id"><%= p.getIdPaciente() %></td>
+
+            <td>
+                <span class="linha-principal"><%= p.getNome() %></span>
+                <% if (p.getNomeSocial() != null && !p.getNomeSocial().isEmpty()) { %>
+                    <span class="linha-secundaria">Nome social: <%= p.getNomeSocial() %></span>
+                <% } %>
+            </td>
+
+            <td class="nowrap"><%= cpfExib %></td>
+
+            <td class="nowrap">
+                <span class="linha-principal"><%= p.getDataNascimento() == null ? "" : fmtData.format(p.getDataNascimento()) %></span>
+                <span class="linha-secundaria"><%= p.getSexo() == null ? "" : p.getSexo() %></span>
+            </td>
+
+            <td>
+                <span class="linha-principal"><%= p.getTelefone() == null ? "" : p.getTelefone() %></span>
+                <span class="linha-secundaria"><%= p.getEmail() == null ? "" : p.getEmail() %></span>
+            </td>
+
+            <td>
+                <span class="linha-principal"><%= p.getEndereco() == null ? "" : p.getEndereco() %></span>
+                <span class="linha-secundaria"><%= p.getCidade() == null ? "" : p.getCidade() %></span>
+            </td>
+
+            <td class="nowrap">
+                <% if (p.getDataCadastro() != null) { %>
+                    <span class="linha-principal"><%= fmtData.format(p.getDataCadastro()) %></span>
+                    <span class="linha-secundaria"><%= fmtHora.format(p.getDataCadastro()) %></span>
+                <% } %>
+            </td>
+
+            <td class="nowrap">
+                <a href="../alterar/pacientes_cons_id.jsp?id_paciente=<%= p.getIdPaciente() %>" class="link-acao">Editar</a>
+            </td>
+        </tr>
+    <%
+        }
+    %>
+    </table>
+</div>
+        <%
             }
         %>
-        </table>
 
-        <p> <a href="../index.html">Menu de Pacientes</a> </p>
+            <div class="menu-voltar">
+                <a href="../index.html">← Voltar ao menu</a>
+            </div>
+        </div>
     </body>
 </html>

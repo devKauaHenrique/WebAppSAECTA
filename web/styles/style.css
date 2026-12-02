@@ -92,6 +92,13 @@ a:hover{
     color: var(--primary-hover);
 }
 
+/* Foco visível para quem navega pelo teclado */
+a:focus-visible,
+.botao:focus-visible{
+    outline: .15rem solid var(--primary);
+    outline-offset: .2rem;
+}
+
 /* ---------- Marca (login) ---------- */
 .marca{
     font-family: "Orbitron", sans-serif;
@@ -110,13 +117,12 @@ a:hover{
     margin-bottom: 1.75rem;
 }
 
-/* ---------- Formulários ---------- */
-input[type="text"],
-input[type="email"],
-input[type="number"],
-input[type="password"],
-input[type="date"],
-select{
+:where(input[type="text"],
+       input[type="email"],
+       input[type="number"],
+       input[type="password"],
+       input[type="date"],
+       select){
     display: block;
     width: 100%;
     margin-top: .4rem;
@@ -130,52 +136,28 @@ select{
     transition: .3s;
 }
 
-input:focus,
-select:focus{
+:where(input[type="text"],
+       input[type="email"],
+       input[type="number"],
+       input[type="password"],
+       input[type="date"],
+       select):focus{
     outline: none;
     border-color: var(--primary);
     box-shadow: 0 0 0 .2rem rgba(14,143,138,.15);
 }
 
-input[type="date"]{
-    display: block;
-    width: 100%;
-    margin-top: .4rem;
-    padding: .7rem .9rem;
-
-    border: .0625rem solid var(--border);
-    border-radius: .75rem;
-
-    background: #fff;
-    color: var(--text);
-
-    font-family: "Montserrat", sans-serif;
-    font-size: .95rem;
+:where(input[type="date"]){
     font-weight: 500;
-
     cursor: pointer;
-    transition: .3s;
 }
 
-/* Placeholder/data vazia */
-input[type="date"]:invalid{
+:where(input[type="date"]):invalid{
     color: var(--text-secondary);
 }
 
-/* Quando selecionado */
-input[type="date"]:focus{
-    outline: none;
-    border-color: var(--primary);
-
-    box-shadow:
-        0 0 0 .2rem rgba(14,143,138,.15);
-
-    transform: translateY(-.05rem);
-}
-
-/* ---------- Botões ---------- */
-input[type="submit"],
-input[type="reset"]{
+:where(input[type="submit"],
+       input[type="reset"]){
     padding: .8rem 1.6rem;
     border-radius: .75rem;
     font: inherit;
@@ -184,62 +166,192 @@ input[type="reset"]{
     transition: .3s;
 }
 
-input[type="submit"]{
+:where(input[type="submit"]){
     border: none;
     background: var(--primary);
     color: #fff;
     margin-right: .5rem;
 }
 
-input[type="submit"]:hover{
+:where(input[type="submit"]):hover{
     background: var(--primary-hover);
     box-shadow: var(--shadow);
     transform: translateY(-.15rem);
 }
 
-input[type="reset"]{
+:where(input[type="reset"]){
     border: .0625rem solid var(--border);
     background: transparent;
     color: var(--text);
 }
 
-input[type="reset"]:hover{
+:where(input[type="reset"]):hover{
     border-color: var(--primary);
     box-shadow: var(--shadow);
     transform: translateY(-.15rem);
 }
 
-input[type="submit"].perigo{
-    background: var(--danger);
+/* ---------- Campos ---------- */
+/* .campo-login é o nome antigo; continua funcionando */
+.campo,
+.campo-login{
+    display: block;
+    width: 100%;
+    margin-top: .4rem;
+    padding: .7rem .9rem;
+    border: .0625rem solid var(--border);
+    border-radius: .75rem;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-size: .95rem;
+    transition: .3s;
 }
 
-input[type="submit"].perigo:hover{
+.campo:focus,
+.campo-login:focus{
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 .2rem rgba(14,143,138,.15);
+}
+
+/* Campo de data: usar junto com .campo */
+.campo-data{
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.campo-data:invalid{
+    color: var(--text-secondary);
+}
+
+/* ---------- Botões ---------- */
+.botao{
+    padding: .8rem 1.6rem;
+    border-radius: .75rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.botao:hover{
+    transform: translateY(-.15rem);
+}
+
+/* .botao-primario-login e .botao-secundario-login são os nomes antigos */
+.botao-primario,
+.botao-primario-login{
+    border: none;
+    background: var(--primary);
+    color: #fff;
+}
+
+.botao-primario:hover,
+.botao-primario-login:hover{
+    background: var(--primary-hover);
+    box-shadow: var(--shadow);
+}
+
+.botao-secundario,
+.botao-secundario-login{
+    border: .0625rem solid var(--border);
+    background: transparent;
+    color: var(--text);
+}
+
+.botao-secundario:hover,
+.botao-secundario-login:hover{
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.botao-perigo{
+    border: none;
+    background: var(--danger);
+    color: #fff;
+}
+
+.botao-perigo:hover{
     background: var(--danger-hover);
     box-shadow: 0 1rem 3rem rgba(214,64,69,.2);
 }
 
-/* ---------- Menu do módulo (usuarios/index.html) ---------- */
-.menu p{
-    margin-bottom: .75rem;
+/* Grupo de botões (centralizado, com espaço entre eles) */
+.acoes{
+    display: flex;
+    justify-content: center;
+    gap: .75rem;
+    margin-top: 1.5rem;
 }
 
-.menu p a{
-    display: block;
-    padding: 1rem 1.25rem;
+.acoes > *{
+    margin: 0;
+}
+
+/* ---------- Login ---------- */
+body.pagina-login{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.pagina-login .container{
+    width: min(100%, 26rem);
+    margin: 0;
+    text-align: center;
+}
+
+.pagina-login p{
+    text-align: left;
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard{
+    width: min(100%, 60rem);
+    margin: 0 auto;
+}
+
+.topo{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1.25rem 1.75rem;
+    background: rgba(255,255,255,.7);
+    backdrop-filter: blur(1rem);
     border: .0625rem solid var(--border);
+    border-radius: 1.5rem;
+}
+
+.topo .marca{
+    display: block;
+    text-align: left;
+    font-size: 1.4rem;
+}
+
+.saudacao{
+    margin: .25rem 0 0;
+    font-size: .9rem;
+    color: var(--text-secondary);
+}
+
+.botao-sair{
+    padding: .6rem 1.2rem;
+    border: .0625rem solid var(--danger);
     border-radius: .75rem;
-    color: var(--text);
-    transition: .3s;
+    color: var(--danger);
+    font-weight: 600;
 }
 
-.menu p a:hover{
-    border-color: var(--primary);
-    color: var(--primary);
-    box-shadow: var(--shadow);
-    transform: translateY(-.15rem);
+.botao-sair:hover{
+    background: var(--danger);
+    color: #fff;
 }
 
-/* ---------- Dashboard (cards) ---------- */
+/* ---------- Cards do dashboard ---------- */
 .cards{
     list-style: none;
     display: grid;
@@ -269,6 +381,172 @@ input[type="submit"].perigo:hover{
     box-shadow: var(--shadow);
 }
 
+/* Sem isto, o ícone e a descrição ficam na mesma linha e a margem não funciona */
+.cards a span{
+    display: block;
+}
+
+.card-icone{
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: .75rem;
+}
+
+.card-titulo{
+    font-size: 1.1rem;
+    margin-bottom: .35rem;
+}
+
+.card-desc{
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* ---------- Menu do módulo ---------- */
+.menu p{
+    margin-bottom: .75rem;
+}
+
+.menu p a{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: .0625rem solid var(--border);
+    border-radius: .75rem;
+    color: var(--text);
+    transition: .3s;
+}
+
+.menu p a:hover{
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: var(--shadow);
+    transform: translateY(-.15rem);
+}
+
+/* Ícone em quadradinho */
+.menu-icone{
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.4rem;
+    border-radius: .75rem;
+    background: rgba(14,143,138,.10);
+    transition: .3s;
+}
+
+.menu p a:hover .menu-icone{
+    background: rgba(14,143,138,.20);
+}
+
+/* Título e descrição */
+.menu-texto strong{
+    display: block;
+    font-weight: 600;
+}
+
+.menu-texto small{
+    display: block;
+    margin-top: .15rem;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* Opção de excluir fica vermelha no hover */
+.menu p a.menu-perigo:hover{
+    border-color: var(--danger);
+    color: var(--danger);
+    box-shadow: 0 1rem 3rem rgba(214,64,69,.15);
+}
+
+.menu p a.menu-perigo:hover .menu-icone{
+    background: rgba(214,64,69,.12);
+}
+
+/* Link de voltar */
+.menu-voltar{
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.menu-voltar a{
+    font-size: .9rem;
+    color: var(--text-secondary);
+}
+
+.menu-voltar a:hover{
+    color: var(--primary);
+}
+
+/* ---------- Formulário ---------- */
+.container.medio{
+    width: min(100%, 44rem);
+}
+
+.formulario{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+}
+
+/* Campo que ocupa a linha inteira */
+.formulario .grupo-cheio,
+.formulario .acoes,
+.formulario-nota{
+    grid-column: 1 / -1;
+}
+
+.formulario label{
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.obrigatorio{
+    color: var(--danger);
+}
+
+.formulario .acoes{
+    margin-top: .5rem;
+}
+
+.campo::placeholder{
+    color: var(--text-secondary);
+    opacity: .6;
+}
+
+/* Formulário de uma coluna só (ex.: busca por ID) */
+.formulario-simples{
+    grid-template-columns: 1fr;
+}
+
+/* ---------- Mensagens ---------- */
+.mensagem{
+    margin-bottom: 1.5rem;
+    padding: .9rem 1.1rem;
+    border-radius: .75rem;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.mensagem-sucesso{
+    background: rgba(14,143,138,.10);
+    border: .0625rem solid rgba(14,143,138,.35);
+    color: var(--primary-dark);
+}
+
+.mensagem-erro{
+    background: rgba(214,64,69,.08);
+    border: .0625rem solid rgba(214,64,69,.35);
+    color: var(--danger-hover);
+}
+
 /* ---------- Tabela ---------- */
 table{
     width: 100%;
@@ -290,6 +568,7 @@ td{
     padding: .8rem .9rem;
     border-bottom: .0625rem solid var(--border);
     color: var(--text-secondary);
+    vertical-align: middle;
 }
 
 tr:nth-child(even) td{
@@ -300,14 +579,97 @@ tr:hover td{
     background: rgba(14,143,138,.10);
 }
 
-/* ---------- Login ---------- */
-body.pagina-login{
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* ---------- Lista de dados (confirmação) ---------- */
+.dados{
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .75rem 1.5rem;
+    margin-bottom: 1.5rem;
 }
 
-body.pagina-login .container{
-    width: min(100%, 26rem);
-    margin: 0;
+.dados dt{
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.dados dd{
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+/* Link com aparência de botão */
+a.botao{
+    display: inline-block;
+    text-align: center;
+}
+
+a.botao-primario:hover{
+    color: #fff;
+}
+
+.mensagem-aviso{
+    background: rgba(230,160,30,.12);
+    border: .0625rem solid rgba(230,160,30,.45);
+    color: #8A5A00;
+}
+
+/* ---------- Listagem ---------- */
+.barra-lista{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.contagem{
+    font-size: .9rem;
+    color: var(--text-secondary);
+}
+
+/* Rolagem horizontal só na tabela, e não na página inteira */
+.tabela-rolagem{
+    overflow-x: auto;
+    border: .0625rem solid var(--border);
+    border-radius: 1rem;
+}
+
+.tabela-rolagem table{
+    min-width: 56rem;   /* era 60rem */
+}
+
+/* Duas linhas dentro da mesma célula */
+.linha-principal{
+    display: block;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.linha-secundaria{
+    display: block;
+    margin-top: .15rem;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.col-id{
+    width: 3rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* Link de ação como botãozinho */
+.link-acao{
+    display: inline-block;
+    padding: .4rem .9rem;
+    border: .0625rem solid var(--border);
+    border-radius: .6rem;
+    font-size: .85rem;
+}
+
+.link-acao:hover{
+    border-color: var(--primary);
+    background: rgba(14,143,138,.08);
 }

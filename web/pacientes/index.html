@@ -6,14 +6,53 @@
         <link href="../styles/style.css" rel="stylesheet">
         <title>SAE-CTA - Pacientes</title>
     </head>
-    <body>
-        <div class="container">
+     <body>
+        <div class="container menu">
             <h2>Controle de Pacientes (Menu)</h2>
-            <p> <a href="cadastrar/index.html"> 1. Cadastrar Pacientes </a> </p>
-            <p> <a href="alterar/index.html"> 2. Alterar Pacientes </a> </p>
-            <p> <a href="excluir/index.html"> 3. Excluir Pacientes </a> </p>
-            <p> <a href="consultaGeral/pacientes_cons_geral.jsp"> 4. Listar Pacientes </a> </p>
-            <p> <a href="../dashboard.jsp"> Voltar ao Dashboard </a> </p>
+
+            <p>
+                <a href="cadastrar/index.html">
+                    <span class="menu-icone">➕</span>
+                    <span class="menu-texto">
+                        <strong>Cadastrar Pacientes</strong>
+                        <small>Registrar um novo paciente</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="alterar/index.html">
+                    <span class="menu-icone">✏️</span>
+                    <span class="menu-texto">
+                        <strong>Alterar Pacientes</strong>
+                        <small>Atualizar os dados de um paciente</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="excluir/index.html" class="menu-perigo">
+                    <span class="menu-icone">🗑️</span>
+                    <span class="menu-texto">
+                        <strong>Excluir Pacientes</strong>
+                        <small>Remover um paciente do sistema</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="consultaGeral/pacientes_cons_geral.jsp">
+                    <span class="menu-icone">📄</span>
+                    <span class="menu-texto">
+                        <strong>Listar Pacientes</strong>
+                        <small>Ver todos os pacientes cadastrados</small>
+                    </span>
+                </a>
+            </p>
+
+            <div class="menu-voltar">
+                <a href="../dashboard.jsp">← Voltar ao Dashboard</a>
+            </div>
         </div>
     </body>
 </html>

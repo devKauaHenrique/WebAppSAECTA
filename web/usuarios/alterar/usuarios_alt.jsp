@@ -1,6 +1,5 @@
 <%-- 
-    Document   : usuarios_cad
-    Created on : 30 de nov. de 2026, 16:24:56
+    Document   : usuarios_alt
     Author     : Kauã Henrique
 --%>
 
@@ -11,60 +10,100 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="../../styles/style.css" rel="stylesheet">
-        <title>SAE-CTA - Alterar Usuários</title>
+        <title>SAE-CTA - Alterar Usuário</title>
     </head>
     <body>
-        <h2>Controle de Usuários (CRTL) - ALTERAR</h2>
-        
+        <div class="container medio">
+            <h2>Alterar Usuário</h2>
+
         <%
-        request.setCharacterEncoding("UTF-8");
-        
-        // CPF vazio vira NULL
-        String cpf = request.getParameter("cpf");
-        if (cpf != null && cpf.trim().isEmpty()) {
-            cpf = null;
-        }
+            request.setCharacterEncoding("UTF-8");
 
-        // ID do usuário
-        int id = Integer.parseInt(request.getParameter("id_usuario"));
+            // CPF vazio vira NULL
+            String cpf = request.getParameter("cpf");
+            if (cpf != null && cpf.trim().isEmpty()) {
+                cpf = null;
+            }
 
-        // Cria o objeto
-        Usuarios user = new Usuarios(
-                id,
-                request.getParameter("nome"),
-                cpf,
-                request.getParameter("email"),
-                request.getParameter("telefone"),
-                request.getParameter("login"),
-                request.getParameter("senha"),
-                request.getParameter("cargo"),
-                request.getParameter("status")
-        );
+            // ID do usuário
+            int id = Integer.parseInt(request.getParameter("id_usuario"));
 
-        UsuariosDAO userDAO = new UsuariosDAO();
+            // Senha em branco = manter a atual (o DAO já trata isso)
+            String senha = request.getParameter("senha");
+            boolean novaSenha = senha != null && !senha.isEmpty();
 
-        if (userDAO.alterar(user)) {
-            out.println("<br><b>Usuário alterado com sucesso!</b>");
-        } else {
-            out.println("<br><b>Erro ao alterar o usuário.</b>");
-        }
+            // Cria o objeto
+            Usuarios user = new Usuarios(
+                    id,
+                    request.getParameter("nome"),
+                    cpf,
+                    request.getParameter("email"),
+                    request.getParameter("telefone"),
+                    request.getParameter("login"),
+                    senha,
+                    request.getParameter("cargo"),
+                    request.getParameter("status")
+            );
 
-        // Exibe os dados alterados
-        out.println("<br><br><b>ID.......:</b> " + user.getIdUsuario());
-        out.println("<br><b>Nome.....:</b> " + user.getNome());
-        out.println("<br><b>CPF......:</b> " + (user.getCpf() == null ? "" : user.getCpf()));
-        out.println("<br><b>E-mail...:</b> " + user.getEmail());
-        out.println("<br><b>Telefone.:</b> " + user.getTelefone());
-        out.println("<br><b>Login....:</b> " + user.getLogin());
-        out.println("<br><b>Cargo....:</b> " + user.getCargo());
-        out.println("<br><b>Status...:</b> " + user.getStatus());
-    %>
+            UsuariosDAO userDAO = new UsuariosDAO();
+            boolean alterou = userDAO.alterar(user);
 
-    <p>
-        <a href="index.html">Alterar outro usuário</a> |
-        <a href="../index.html">Menu de Usuários</a>
-    </p>
+            if (alterou) {
+        %>
+            <div class="mensagem mensagem-sucesso">Usuário alterado com sucesso!</div>
+        <%
+            } else {
+        %>
+            <div class="mensagem mensagem-erro">
+                Erro ao alterar o usuário. O login ou o CPF informado pode já estar em uso por outro usuário.
+            </div>
+        <%
+            }
+        %>
 
+            <%-- A senha nunca é exibida, só se foi trocada ou mantida --%>
+            <dl class="dados">
+                <dt>ID</dt>
+                <dd><%= user.getIdUsuario() %></dd>
+
+                <dt>Nome</dt>
+                <dd><%= user.getNome() %></dd>
+
+                <dt>CPF</dt>
+                <dd><%= user.getCpf() == null ? "—" : user.getCpf() %></dd>
+
+                <dt>E-mail</dt>
+                <dd><%= user.getEmail() == null || user.getEmail().isEmpty() ? "—" : user.getEmail() %></dd>
+
+                <dt>Telefone</dt>
+                <dd><%= user.getTelefone() == null || user.getTelefone().isEmpty() ? "—" : user.getTelefone() %></dd>
+
+                <dt>Login</dt>
+                <dd><%= user.getLogin() %></dd>
+
+                <dt>Cargo</dt>
+                <dd><%= user.getCargo() == null ? "—" : user.getCargo() %></dd>
+
+                <dt>Status</dt>
+                <dd><%= user.getStatus() == null ? "—" : user.getStatus() %></dd>
+
+                <% if (alterou) { %>
+                    <dt>Senha</dt>
+                    <dd><%= novaSenha ? "Alterada" : "Mantida" %></dd>
+                <% } %>
+            </dl>
+
+            <div class="acoes">
+            <% if (alterou) { %>
+                <a href="index.html" class="botao botao-primario">Alterar outro usuário</a>
+                <a href="../index.html" class="botao botao-secundario">Menu de Usuários</a>
+            <% } else { %>
+                <a href="javascript:history.back()" class="botao botao-primario">Voltar e corrigir</a>
+                <a href="../index.html" class="botao botao-secundario">Menu de Usuários</a>
+            <% } %>
+            </div>
+        </div>
     </body>
 </html>

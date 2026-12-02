@@ -7,13 +7,52 @@
         <title>SAE-CTA - Usuários</title>
     </head>
     <body>
-        <div class="container">
+        <div class="container menu">
             <h2>Controle de Usuários (Menu)</h2>
-            <p> <a href="cadastrar/index.html"> 1. Cadastrar Usuários </a> </p>
-            <p> <a href="alterar/index.html"> 2. Alterar Usuários </a> </p>
-            <p> <a href="excluir/index.html"> 3. Excluir Usuários </a> </p>
-            <p> <a href="consultaGeral/usuarios_cons_geral.jsp"> 4. Listar Usuários </a> </p>
-            <p> <a href="../dashboard.jsp"> Voltar ao Dashboard </a> </p>
+
+            <p>
+                <a href="cadastrar/index.html">
+                    <span class="menu-icone">➕</span>
+                    <span class="menu-texto">
+                        <strong>Cadastrar Usuários</strong>
+                        <small>Registrar um novo usuário do sistema</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="alterar/index.html">
+                    <span class="menu-icone">✏️</span>
+                    <span class="menu-texto">
+                        <strong>Alterar Usuários</strong>
+                        <small>Atualizar os dados de um usuário</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="excluir/index.html" class="menu-perigo">
+                    <span class="menu-icone">🗑️</span>
+                    <span class="menu-texto">
+                        <strong>Excluir Usuários</strong>
+                        <small>Remover um usuário do sistema</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="consultaGeral/usuarios_cons_geral.jsp">
+                    <span class="menu-icone">📄</span>
+                    <span class="menu-texto">
+                        <strong>Listar Usuários</strong>
+                        <small>Ver todos os usuários cadastrados</small>
+                    </span>
+                </a>
+            </p>
+
+            <div class="menu-voltar">
+                <a href="../dashboard.jsp">← Voltar ao Dashboard</a>
+            </div>
         </div>
     </body>
 </html>

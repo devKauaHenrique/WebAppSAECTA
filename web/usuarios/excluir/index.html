@@ -4,27 +4,34 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="../../styles/style.css" rel="stylesheet">
-        <title>SAE-CTA - Usuários</title>
+        <title>SAE-CTA - Excluir Usuário</title>
     </head>
     <body>
         <div class="container">
-            <h2>Controle de Usuários (EXCLUIR)</h2>
+            <h2>Excluir Usuário</h2>
 
-            <form method="post" action="usuarios_ex.jsp">
-                <p>
-                    ID do Usuário
-                    <input type="number" name="id_usuario" required>
-                </p>
+            <div class="mensagem mensagem-aviso">
+                Atenção: a exclusão é permanente e não pode ser desfeita. Usuários com atendimentos
+                registrados não podem ser excluídos; nesse caso, altere o status para <b>Inativo</b>.
+            </div>
 
-                <p>
-                    <input type="submit" value="Excluir">
-                    <input type="reset" value="Limpar">
-                </p>
+            <form method="post" action="usuarios_ex.jsp" class="formulario formulario-simples"
+                  onsubmit="return confirm('Tem certeza que deseja excluir este usuário? Essa ação não pode ser desfeita.');">
+
+                <div class="grupo">
+                    <label for="id_usuario">ID do usuário</label>
+                    <input type="number" id="id_usuario" name="id_usuario" class="campo" min="1" autofocus required>
+                </div>
+
+                <div class="acoes">
+                    <input type="submit" value="Excluir" class="botao botao-perigo">
+                    <input type="reset" value="Limpar" class="botao botao-secundario">
+                </div>
             </form>
 
-            <p>
-                <a href="../index.html">Voltar ao menu</a>
-            </p>
+            <div class="menu-voltar">
+                <a href="../index.html">← Voltar ao menu</a>
+            </div>
         </div>
     </body>
 </html>

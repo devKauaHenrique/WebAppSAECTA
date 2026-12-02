@@ -12,22 +12,23 @@
         <link href="styles/style.css" rel="stylesheet">
         <title>SAE-CTA - Login</title>
     </head>
-    <body>
-        <h2>SAE-CTA - Login</h2>
-        
-        <% if ("1".equals(request.getParameter("erro"))) { %>
-            <p><b>Login ou senha inválidos.</b></p>
-        <%} %>
-        
-        <form method="post" action="login_valida.jsp">
-            
-            <p>Login <input type="text" name="login" required></p>
-            <p>Senha <input type="password" name="senha" required></p>
-            <p>
-                <input type="submit" value="Entrar">
-                <input type="reset" value="Limpar">
-            </p>
-            
-        </form>
-    </body>
+    <body class="pagina-login">
+        <div class="container">
+            <h2>SAE-CTA - Login</h2>
+
+            <% if ("1".equals(request.getParameter("erro"))) { %>
+                <p><b>Login ou senha inválidos.</b></p>
+            <% } %>
+
+            <form method="post" action="login_valida.jsp">
+                <p>Login: <input type="text" name="login" class="campo-login" required></p>
+                <p>Senha: <input type="password" name="senha" class="campo-login" required></p>
+
+                <div class="acoes">
+                    <input type="submit" value="Entrar" class="botao botao-primario-login">
+                    <input type="reset" value="Limpar"class="botao botao-secundario-login">
+                </div>
+            </form>
+        </div>
+</body>
 </html>
