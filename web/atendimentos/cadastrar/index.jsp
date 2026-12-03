@@ -1,13 +1,17 @@
 <%-- 
     Document   : index.jsp
-    Created on : 3 de dez. de 2026, 17:52:37
-    Author     : Kauã Henrique
+    Created on : 03 de dez. de 2026, 19:34:35
+    Author     : Raquel Telles
 --%>
 
 <%@page import="java.util.List"%>
 <%@page import="model.Usuarios"%>
 <%@page import="model.Pacientes"%>
 <%@page import="model.DAO.PacientesDAO"%>
+<%@page import="model.DAO.UsuariosDAO"%>
+<%@page import="model.Atendimentos"%>
+<%@page import="model.DAO.AtendimentosDAO"%>
+
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -83,7 +87,7 @@
                 </div>
 
                 <p class="formulario-nota">
-                    Atendente: <b><%= logado.getNome() %></b> · <span class="obrigatorio">*</span> Campo obrigatório
+                    Responsável pelo atendimento: <b><%= logado.getNome() %></b>
                 </p>
 
                 <div class="acoes">
@@ -94,7 +98,9 @@
         <%
             }
         %>
-            <div class="acoes"><a href="../index.html" class="botao botao-secundario">Voltar ao menu</a></div>
+            <div class="menu-voltar">
+                <a href="../index.html">← Voltar ao menu</a>
+            </div>
         </div>
     </body>
 </html>

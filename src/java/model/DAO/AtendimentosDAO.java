@@ -21,10 +21,10 @@ public class AtendimentosDAO {
     
     // SELECT com JOIN: traz também o nome do paciente e do usuário
     private static final String SQL_BASE =
-              "SELECT a.*, p.nome AS nome_paciente, u.nome AS nome_usuario"
-            + "FROM atendimentos a"
-            + "INNER JOIN pacientes p ON p.id_paciente = a.paciente_id"
-            + "INNER JOIN usuarios u ON u.id_usuario = a.usuario_id";
+              "SELECT a.*, p.nome AS nome_paciente, u.nome AS nome_usuario "
+            + "FROM atendimentos a "
+            + "INNER JOIN pacientes p ON p.id_paciente = a.paciente_id "
+            + "INNER JOIN usuarios u ON u.id_usuario = a.usuario_id ";
     
     // Preenche um objeto Atendimentos a partir da linha atual do ResultSet
     private Atendimentos montar(ResultSet rs) throws SQLException {
@@ -65,7 +65,7 @@ public class AtendimentosDAO {
             String sql = "INSERT INTO atendimentos (paciente_id, usuario_id, tipo_atendimento, motivo, observacao, prioridade) "
                        + "VALUES (?, ?, ?, ?, ?, ?)";
 
-            PreparedStatement pstm = conexao.prepareStatement(sql);
+            PreparedStatement pstm = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             pstm.setInt(1, p_atend.getPacienteId());
             pstm.setInt(2, p_atend.getUsuarioId());
             pstm.setString(3, p_atend.getTipoAtendimento());
@@ -73,6 +73,13 @@ public class AtendimentosDAO {
             pstm.setString(5, p_atend.getObservacao());
             pstm.setString(6, p_atend.getPrioridade());
             pstm.executeUpdate(); // Insert, Update, Delete
+            
+            ResultSet rs = pstm.getGeneratedKeys();
+
+            if (rs.next()) {
+                p_atend.setIdAtendimento(rs.getInt(1));
+            }
+            
             pstm.close();
 
             return true;

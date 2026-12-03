@@ -24,24 +24,30 @@
 
             // Entrada
             int id = Integer.parseInt(request.getParameter("id_atendimento"));
-
+            
+            // Apagar pelo ID
             AtendimentosDAO atendDAO = new AtendimentosDAO();
 
-            if (atendDAO.encerrar(id) == true) {
-                out.println("<br> <b>Atendimento encerrado com sucesso!!!</b> ");
-            } else {
-                out.println("<br> <b>Atendimento NÃO encerrado.</b> ");
-                out.println("<br> O id pode não existir ou o atendimento já está encerrado.");
-            }
-            %>
+            if (atendDAO.encerrar(id)) {
+                %>
+                    <div class="mensagem mensagem-sucesso">Atendimento encerrado com sucesso!</div>
+                <%
+                    } else {
+                %>
+                    <div class="mensagem mensagem-erro">
+                        Atendimento não encerrado.
+                    </div>
+                <%
+                    }
+        %>
 
             <div class="acoes">
             <% if (atendDAO.encerrar(id) == true) { %>
-                <a href="index.html" class="botao botao-primario">Excluir outro usuário</a>
+                <a href="index.html" class="botao botao-primario">Encerrar outro atendimento</a>
             <% } else { %>
                 <a href="index.html" class="botao botao-primario">Tentar outro ID</a>
             <% } %>
-                <a href="../index.html" class="botao botao-secundario">Menu de Usuários</a>
+                <a href="../index.html" class="botao botao-secundario">Menu de Atendimentos</a>
             </div>
         </div>
     </body>

@@ -4,8 +4,9 @@
     Author     : Kauã Henrique
 --%>
 
-<%@page import="java.text.SimpleDateFormat"%>
 <%@page import="java.util.List"%>
+<%@page import="java.util.ArrayList"%>
+<%@page import="java.text.SimpleDateFormat"%>
 <%@page import="model.Atendimentos"%>
 <%@page import="model.DAO.AtendimentosDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -19,45 +20,113 @@
     </head>
     <body>
         <div class="container largo">
-            <h2>Atendimentos cadastrados</h2>
+            <h2>Atendimentos abertos</h2>
         <%
+            request.setCharacterEncoding("UTF-8");
             
-            request.setCharacterEncoding("UTF-8"); //Encoding "UTF-8"
+            // Consultar geral
+            AtendimentosDAO atendDAO = new AtendimentosDAO();
+            List<Atendimentos> lista = atendDAO.consultaGeral();
 
-            List<Atendimentos> lista = new AtendimentosDAO().consultaGeral();
-            SimpleDateFormat fmt = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-        %>
-        <table>
-            <tr>
-                <th>Id.</th>
-                <th>Data/Hora</th>
-                <th>Paciente</th>
-                <th>Atendente</th>
-                <th>Tipo</th>
-                <th>Prioridade</th>
-                <th>Status</th>
-                <th>Encerramento</th>
-            </tr>
-        <%
+            // Formatos de data
+            SimpleDateFormat fmtData     = new SimpleDateFormat("dd/MM/yyyy");
+            SimpleDateFormat fmtHora = new SimpleDateFormat("HH:mm");
+            
             // lista é null se o banco deu erro (ver Output do NetBeans)
+            if (lista == null) {
+        %>
+        
+            <div class="mensagem mensagem-erro">
+                Não foi possível carregar os atendimentos. Verifique a conexão com o banco de dados.
+            </div>
+        <%
+            } else if (lista.isEmpty()) {
+        %>
+        
+            <div class="vazio">
+                <p>Nenhum atendimento aberto ainda.</p>
+                <a href="../cadastrar/index.html" class="botao botao-primario">Abrir o primeiro atendimento</a>
+            </div>
+        <%
+            } else {
+        %>
+        
+        <%
+            // Conta só os atendimentos com status ABERTO
+            int abertos = 0;
             if (lista != null) {
                 for (int i = 0; i <= lista.size() - 1; i++) {
-        %>
-            <tr>
-                <td><%= lista.get(i).getIdAtendimento() %></td>
-                <td><%= fmt.format(lista.get(i).getDataAtendimento()) %></td>
-                <td><%= lista.get(i).getNomePaciente() %></td>
-                <td><%= lista.get(i).getNomeUsuario() %></td>
-                <td><%= lista.get(i).getTipoAtendimento() == null ? "" : lista.get(i).getTipoAtendimento() %></td>
-                <td><%= lista.get(i).getPrioridade() %></td>
-                <td><%= lista.get(i).getStatus() %></td>
-                <td><%= lista.get(i).getDataEncerramento() == null ? "-" : fmt.format(lista.get(i).getDataEncerramento()) %></td>
-            </tr>
-        <%
+                    if ("ABERTO".equals(lista.get(i).getStatus())) {
+                        abertos++;
+                    }
                 }
             }
         %>
-        </table>
+        
+            <div class="barra-lista">
+                <span class="contagem">
+                    <b><%= abertos %></b> <%= abertos == 1 ? "atendimento aberto" : "atendimentos abertos" %>
+                </span>
+                <a href="../cadastrar/index.jsp" class="botao botao-primario">+ Novo atendimento</a>
+            </div>
+
+            <div class="tabela-rolagem">
+                
+                <table>
+                    <tr>
+                        <th>Id.</th>
+                        <th>Data/Hora</th>
+                        <th>Paciente</th>
+                        <th>Responsável</th>
+                        <th>Tipo/Prioridade</th>
+                        <th>Status</th>
+                        <th>Encerramento</th>
+                        <th>Ações</th>
+                    </tr>
+                    <%
+                        for(Atendimentos atend : lista){
+                    %>
+                    <tr>
+                        <td class="col-id"><%= atend.getIdAtendimento() %></td>
+
+                        <td class="nowrap">
+                            <% if (atend.getDataAtendimento()!= null) { %>
+                                <span class="linha-principal"><%= fmtData.format(atend.getDataAtendimento()) %></span>
+                                <span class="linha-secundaria"><%= fmtHora.format(atend.getDataAtendimento()) %></span>
+                            <% } %>
+                        </td>
+
+                        <td class="nowrap">
+                            <span class="linha-principal"><%= atend.getNomePaciente() == null ? "—" : atend.getNomePaciente() %></span>
+                        </td>
+
+                        <td>
+                            <span class="linha-principal"><%= atend.getNomeUsuario() == null ? "—" : atend.getNomeUsuario() %></span>
+                        </td>
+
+                        <td>
+                            <span class="linha-principal"><%= atend.getTipoAtendimento() == null ? "—" : atend.getTipoAtendimento() %></span>
+                            <span class="linha-secundaria"><%= atend.getPrioridade() == null ? "—" : atend.getPrioridade() %></span>
+                        </td>
+
+                        <td>
+                            <span class="linha-principal"><%= atend.getStatus()== null ? "—" : atend.getStatus() %></span>
+                        </td>
+
+                        <td class="nowrap">
+                            <% if (atend.getDataEncerramento()!= null) { %>
+                                <span class="linha-principal"><%= fmtData.format(atend.getDataEncerramento()) %></span>
+                                <span class="linha-secundaria"><%= fmtHora.format(atend.getDataEncerramento()) %></span>
+                            <% } %>
+                        </td>
+                        <td class="nowrap">
+                            <a href="../alterar/atendimentos_cons_id.jsp?id_atendimento=<%= atend.getIdAtendimento() %>" class="link-acao">Editar</a>
+                        </td>
+                    </tr>
+                    <%
+                        }
+                    %>
+                </table>
             </div>
         <%
             }
