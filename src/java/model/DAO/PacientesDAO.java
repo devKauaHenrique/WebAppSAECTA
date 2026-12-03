@@ -1,3 +1,8 @@
+/**
+    Document   : Pacientes.java
+    Created on : 01 de dez. de 2026, 15:42:29
+    Author     : Kauê Lauredo
+ */
 
 package model.DAO;
 
@@ -7,9 +12,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
+/*
  * DAO da entidade Pacientes
- * Métodos: cadastrar, consultarId, alterar, excluir, consultaGeral, pesquisarPorNome
+ * Métodos: cadastrar, consultarId, alterar, excluir, consultaGeral
  */
 
 public class PacientesDAO {
@@ -42,7 +47,7 @@ public class PacientesDAO {
         }
     }
     
-    // + cadastrar(Pacientes): boolean (NOVO)
+    // + cadastrar(Pacientes): boolean (Novo paciente)
     public boolean cadastrar(Pacientes p_pac) throws ClassNotFoundException{
         Connection conexao = null;
         
@@ -112,7 +117,7 @@ public class PacientesDAO {
         }
     }
     
-    // + alterar(Pacientes): boolean (EDITAR)
+    // + alterar(Pacientes): boolean (Editar pacientes)
     public boolean alterar(Pacientes p_pac) throws ClassNotFoundException{
         Connection conexao = null;
         
@@ -147,7 +152,7 @@ public class PacientesDAO {
         }
     }
     
-    // + excluir(int p_id): boolean
+    // + excluir(int p_id): boolean (Excluir Paciente)
     public boolean excluir(int p_id) throws ClassNotFoundException{
         Connection conexao = null;
         
@@ -171,7 +176,7 @@ public class PacientesDAO {
         }
     }
     
-    // + consultaGeral(): List (LISTAR)
+    // + consultaGeral(): List (Listar Pacientes)
     public List<Pacientes> consultaGeral() throws ClassNotFoundException{
         List<Pacientes> lista = new ArrayList<>();
         Connection conexao = null;
@@ -181,34 +186,6 @@ public class PacientesDAO {
             String sql = "SELECT * FROM pacientes ORDER BY id_paciente";
             
             PreparedStatement pstm = conexao.prepareStatement(sql);
-            ResultSet rs = pstm.executeQuery(); // Select
-            
-            while (rs.next()){
-                lista.add(montar(rs));
-            }
-            
-            pstm.close();
-            return lista;
-        }catch(SQLException ex){
-            System.out.println("Erro - SQL: " + ex);
-            
-            return null;
-        }finally{
-            fechar(conexao);
-        }
-    }
-    
-    // + ConsultaPorNome(String p_nome): List (PESQUISAR POR NOME)
-    public List<Pacientes> consultarPorNome(String p_nome) throws ClassNotFoundException{
-        List<Pacientes> lista = new ArrayList<>();
-        Connection conexao = null;
-        
-        try{
-            conexao = ConectaBanco.conectar();
-            String sql = "SELECT * FROM pacientes WHERE nome LIKE ? ORDER BY nome";
-            
-            PreparedStatement pstm = conexao.prepareStatement(sql);
-            pstm.setString(1, "%" + p_nome + "%");
             ResultSet rs = pstm.executeQuery(); // Select
             
             while (rs.next()){

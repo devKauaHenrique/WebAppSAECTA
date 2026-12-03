@@ -1,9 +1,13 @@
+/**
+    Document   : Pacientes.java
+    Created on : 01 de dez. de 2026, 15:42:29
+    Author     : Kauê Lauredo
+ */
 
 package model;
-
 import java.util.Date;
 
-/**
+/*
  * Model da entidade Pacientes (pessoas atendidas pelo sistema).
  * Representa a tabela: pacientes
  */

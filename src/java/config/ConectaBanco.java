@@ -1,3 +1,8 @@
+/**
+    Document   : ConectaBanco.java
+    Created on : 29 de nov. de 2026, 22:05:29
+    Author     : Raquel Menezes
+ */
 
 package config;
 import java.sql.*;
