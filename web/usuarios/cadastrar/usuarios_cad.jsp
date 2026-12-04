@@ -1,5 +1,6 @@
 <%-- 
-    Document   : usuarios_cad
+    Document   : usuarios_cad.jsp
+    Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauã Henrique
 --%>
 
@@ -39,7 +40,7 @@
                     request.getParameter("cargo"),
                     request.getParameter("status"));
 
-            // SALVAR - GRAVAR
+            // Salvar/Gravar usuário
             UsuariosDAO userDAO = new UsuariosDAO();
             boolean cadastrou = userDAO.cadastrar(user);
 
@@ -56,27 +57,27 @@
             }
         %>
 
-            <%-- A senha não é exibida --%>
+            <%-- Todos os dados exibidos, exceto id, senha e data do cadastro --%>
             <dl class="dados">
-                <dt>Nome</dt>
+                <dt>Nome:</dt>
                 <dd><%= user.getNome() %></dd>
 
-                <dt>CPF</dt>
+                <dt>CPF:</dt>
                 <dd><%= user.getCpf() == null ? "—" : user.getCpf() %></dd>
 
-                <dt>E-mail</dt>
+                <dt>E-mail:</dt>
                 <dd><%= user.getEmail() == null || user.getEmail().isEmpty() ? "—" : user.getEmail() %></dd>
 
-                <dt>Telefone</dt>
+                <dt>Telefone:</dt>
                 <dd><%= user.getTelefone() == null || user.getTelefone().isEmpty() ? "—" : user.getTelefone() %></dd>
 
-                <dt>Login</dt>
+                <dt>Login:</dt>
                 <dd><%= user.getLogin() %></dd>
 
-                <dt>Cargo</dt>
+                <dt>Cargo:</dt>
                 <dd><%= user.getCargo() == null ? "—" : user.getCargo() %></dd>
 
-                <dt>Status</dt>
+                <dt>Status:</dt>
                 <dd><%= user.getStatus() == null ? "—" : user.getStatus() %></dd>
             </dl>
 

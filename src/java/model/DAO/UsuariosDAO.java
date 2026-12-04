@@ -1,3 +1,8 @@
+/**
+    Document   : Usuarios.java
+    Created on : 30 de nov. de 2026, 16:23:29
+    Author     : Kauã Henrique
+ */
 
 package model.DAO;
 
@@ -7,12 +12,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- *
- * @author Kauã Henrique
- */
-
-/**
+/*
  * DAO da entidade Usuarios
  * Métodos: cadastrar, consultarId, autenticar, alterar, excluir, consultaGeral
  */
@@ -85,7 +85,7 @@ public class UsuariosDAO {
 
             PreparedStatement pstm = conexao.prepareStatement(sql);
             pstm.setInt(1, p_id);
-            ResultSet rs = pstm.executeQuery(); // SELECT
+            ResultSet rs = pstm.executeQuery(); // Select
 
             Usuarios user = new Usuarios();
             if (rs.next()) {
@@ -102,7 +102,7 @@ public class UsuariosDAO {
         }
     }
     
-    // + autenticar(String login, String senha): Usuarios  (LOGIN)
+    // + autenticar(String login, String senha): Usuarios (Responsável pelo LOGIN)
     // Retorna o usuário se login/senha estiverem corretos e o status for ATIVO; senão, null
     public Usuarios autenticar(String p_login, String p_senha) throws ClassNotFoundException {
         Connection conexao = null;
@@ -146,7 +146,7 @@ public class UsuariosDAO {
                     + "WHERE id_usuario=?";
             } else {
                 sql = "UPDATE usuarios SET nome=?, cpf=?, email=?, telefone=?, login=?, cargo=?, status=? "
-                    + "WHERE id_usuario=?";
+                    + "WHERE id_usuario=?"; // Se a senha vier vazia, mantém a senha atual do banco
             }
 
             PreparedStatement pstm = conexao.prepareStatement(sql);
@@ -176,7 +176,7 @@ public class UsuariosDAO {
     }
 
     // + excluir(int p_id): boolean
-    // Falha (false) se o usuário já tiver atendimentos (chave estrangeira)
+    // Falha/False se o usuário já tiver atendimentos (chave estrangeira)
     public boolean excluir(int p_id) throws ClassNotFoundException {
         Connection conexao = null;
 
@@ -208,7 +208,7 @@ public class UsuariosDAO {
             String sql = "SELECT * FROM usuarios ORDER BY id_usuario";
 
             PreparedStatement pstm = conexao.prepareStatement(sql);
-            ResultSet rs = pstm.executeQuery(); // SELECT
+            ResultSet rs = pstm.executeQuery(); // Select
 
             while (rs.next()) {
                 lista.add(montar(rs));

@@ -1,14 +1,13 @@
-
-package model;
-
-import java.util.Date;
-
 /**
- *
- * @author Kauã Henrique
+    Document   : Usuarios.java
+    Created on : 30 de nov. de 2026, 16:23:29
+    Author     : Kauã Henrique
  */
 
-/**
+package model;
+import java.util.Date;
+
+/*
  * Model da entidade Usuarios (quem acessa o sistema: Diretores, Administrativos, Enfermeiros e Médicos).
  * Representa a tabela: usuarios
  */

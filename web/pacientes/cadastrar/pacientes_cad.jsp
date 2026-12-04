@@ -1,6 +1,7 @@
 <%-- 
-    Document   : pacientes_cad
-    Author     : Kauã Henrique
+    Document   : pacientes_cad.jsp
+    Created on : 30 de nov. de 2026, 15:20:05
+    Author     : Kauê Lauredo
 --%>
 
 <%@page import="model.Pacientes"%>
@@ -83,35 +84,35 @@
         %>
 
             <dl class="dados">
-                <dt>Nome</dt>
+                <dt>Nome:</dt>
                 <dd><%= pac.getNome() %></dd>
 
-                <dt>Nome social</dt>
+                <dt>Nome social:</dt>
                 <dd><%= pac.getNomeSocial() == null || pac.getNomeSocial().isEmpty() ? "—" : pac.getNomeSocial() %></dd>
 
-                <dt>CPF</dt>
+                <dt>CPF:</dt>
                 <dd><%= pac.getCpf() == null ? "—" : pac.getCpf() %></dd>
 
-                <dt>Nascimento</dt>
+                <dt>Nascimento:</dt>
                 <dd><%= pac.getDataNascimento() == null ? "—" : fmtData.format(pac.getDataNascimento()) %></dd>
 
-                <dt>Sexo</dt>
+                <dt>Sexo:</dt>
                 <dd><%= pac.getSexo() == null ? "—" : pac.getSexo() %></dd>
 
-                <dt>Telefone</dt>
+                <dt>Telefone:</dt>
                 <dd><%= pac.getTelefone() == null || pac.getTelefone().isEmpty() ? "—" : pac.getTelefone() %></dd>
 
-                <dt>E-mail</dt>
+                <dt>E-mail:</dt>
                 <dd><%= pac.getEmail() == null || pac.getEmail().isEmpty() ? "—" : pac.getEmail() %></dd>
 
-                <dt>Endereço</dt>
+                <dt>Endereço:</dt>
                 <dd><%= pac.getEndereco() == null || pac.getEndereco().isEmpty() ? "—" : pac.getEndereco() %></dd>
 
-                <dt>Cidade</dt>
+                <dt>Cidade:</dt>
                 <dd><%= pac.getCidade() == null || pac.getCidade().isEmpty() ? "—" : pac.getCidade() %></dd>
 
                 <% if (cadastrou && pac.getDataCadastro() != null) { %>
-                    <dt>Cadastrado em</dt>
+                    <dt>Cadastrado em:</dt>
                     <dd><%= fmtDataHora.format(pac.getDataCadastro()) %></dd>
                 <% } %>
             </dl>

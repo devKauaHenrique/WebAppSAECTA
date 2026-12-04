@@ -1,6 +1,6 @@
 <%-- 
-    Document   : index
-    Created on : 30 de nov. de 2026, 16:06:05
+    Document   : dashboard.jsp
+    Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauã Henrique
 --%>
 
@@ -8,7 +8,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 
 <%
-    // Primeiro nome do usuário logado (vem da sessão criada no login)
+    // Exibe o primeiro nome do usuário logado (vem da sessão criada no login)
     Usuarios logado = (Usuarios) session.getAttribute("usuarioLogado");
     String primeiroNome = "";
     if (logado != null && logado.getNome() != null) {
@@ -39,7 +39,7 @@
                     <a href="pacientes/index.html">
                         <span class="card-icone">🧑‍⚕️</span>
                         <span class="card-titulo">Pacientes</span>
-                        <span class="card-desc">Cadastro e consulta de pacientes</span>
+                        <span class="card-desc">Cadastro e lista de pacientes</span>
                     </a>
                 </li>
                 <li>

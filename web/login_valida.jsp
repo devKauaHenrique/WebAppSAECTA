@@ -1,6 +1,6 @@
 <%-- 
-    Document   : login_valida
-    Created on : 30 de nov. de 2026, 16:07:55
+    Document   : login_valida.jsp
+    Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauã Henrique
 --%>
 
@@ -12,7 +12,7 @@
     
     request.setCharacterEncoding("UTF-8");
     
-    // Entrada dos dados: valores digitados no formulário.
+    // Entrada dos dados: valores digitados no form.
     String login = request.getParameter("login");
     String senha = request.getParameter("senha");
     

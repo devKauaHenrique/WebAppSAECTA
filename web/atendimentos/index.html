@@ -1,18 +1,64 @@
+<!--  
+    Document   : index.html
+    Created on : 03 de dez. de 2026, 19:29:05
+    Author     : Raquel Telles
+-->
+
 <!DOCTYPE html>
 <html>
     <head>
-        <title>SAE-CTA - Pacientes</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="../styles/style.css" rel="stylesheet">
+        <title>SAE-CTA - Atendimentos</title>
     </head>
     <body>
-        <div class="container">
-            <h2>Controle de Pacientes (Menu)</h2>
-            <p> <a href="cadastrar/index.html"> 1. Cadastrar Atendimentos </a> </p>
-            <p> <a href="alterar/index.html"> 2. Alterar Atendimentos </a> </p>
-            <p> <a href="excluir/index.html"> 3. Excluir Atendimentos </a> </p>
-            <p> <a href="consultaGeral/atendimentos_cons_geral.jsp"> 4. Listar Atendimentos </a> </p>
-            <p> <a href="../dashboard.jsp"> Voltar ao Dashboard </a> </p>
+        <div class="container menu">
+            <h2>Controle de Atendimentos (Menu)</h2>
+
+            <p>
+                <a href="cadastrar/index.jsp">
+                    <span class="menu-icone">➕</span>
+                    <span class="menu-texto">
+                        <strong>Abrir Atendimento</strong>
+                        <small>Realizar um novo atendimento ao paciente</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="alterar/index.html">
+                    <span class="menu-icone">✏️</span>
+                    <span class="menu-texto">
+                        <strong>Alterar Atendimento</strong>
+                        <small>Atualizar um atendimento</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="encerrar/index.html" class="menu-perigo">
+                    <span class="menu-icone">🗑️</span>
+                    <span class="menu-texto">
+                        <strong>Encerrar Atendimento</strong>
+                        <small>Finalizar o status de atendimento</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="consultaGeral/atendimentos_cons_geral.jsp">
+                    <span class="menu-icone">📄</span>
+                    <span class="menu-texto">
+                        <strong>Listar Atendimento</strong>
+                        <small>Ver todos os atendimentos cadastrados</small>
+                    </span>
+                </a>
+            </p>
+
+            <div class="menu-voltar">
+                <a href="../dashboard.jsp">← Voltar ao Dashboard</a>
+            </div>
         </div>
     </body>
 </html>

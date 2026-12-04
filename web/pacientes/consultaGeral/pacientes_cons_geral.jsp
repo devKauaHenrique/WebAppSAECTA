@@ -1,6 +1,7 @@
 <%-- 
-    Document   : pacientes_cons_geral
-    Author     : Kauã Henrique
+    Document   : pacientes_cons_geral.jsp
+    Created on : 30 de nov. de 2026, 15:20:05
+    Author     : Kauê Lauredo
 --%>
 
 <%@page import="java.util.List"%>

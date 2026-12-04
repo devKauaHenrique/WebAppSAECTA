@@ -1,5 +1,6 @@
 <%-- 
-    Document   : usuarios_cons_id
+    Document   : usuarios_cons_id.jsp
+    Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauã Henrique
 --%>
 
@@ -106,9 +107,19 @@
                 </div>
             </form>
 
-        <%
+       <%
             }
 
         } catch(Exception ex) {
         %>
-            <div class="mensagem mensagem-erro">Erro:
+            <div class="mensagem mensagem-erro">Erro: <%= ex %></div>
+        <%
+        }
+        %>
+
+            <div class="menu-voltar">
+                <a href="index.html">← Voltar à pesquisa</a>
+            </div>
+        </div>
+    </body>
+</html>
