@@ -1,62 +1,96 @@
 <%-- 
-    Document   : usuarios_cad
-    Created on : 30 de nov. de 2026, 16:24:56
-    Author     : Kauã Henrique
+    Document   : index.jsp
+    Created on : 04 de dez. de 2026, 23:17:46
+    Author     : Abner Ferreira
+
+    Recebe os dados do formulário de registro de consulta, grava no banco 
+    e mostra o resultado com um resumo do que foi registrado.
+
+    - cada atendimento tem no máximo UMA consulta,
+      por isso o cadastro falha se o atendimento escolhido já tiver uma consulta;
 --%>
 
-<%@page import="model.Usuarios"%>
-<%@page import="model.DAO.UsuariosDAO"%>
+<%-- Imports usados nesta página --%>
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="model.Consultas"%>
+<%@page import="model.DAO.ConsultasDAO"%>
+
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>SAE-CTA - Usuários</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="../../styles/style.css" rel="stylesheet">
+        <title>SAE-CTA - Registrar Consulta</title>
     </head>
     <body>
-        <h2>Controle de Usuários (CRTL) - CADASTRAR</h2>
-        
+        <div class="container medio">
+            <h2>Registrar Consulta</h2>
         <%
-            request.setCharacterEncoding("UTF-8"); 
+            request.setCharacterEncoding("UTF-8");
 
-            // CPF vazio vira NULL
-            String cpf = request.getParameter("cpf");
-            if (cpf != null && cpf.trim().isEmpty()) {
-                cpf = null;
+            // Data de retorno é opcional: campo vazio vira null (consulta sem retorno marcado)
+            String retornoStr = request.getParameter("retorno");
+            java.util.Date retorno = null;
+            if (retornoStr != null && !retornoStr.trim().isEmpty()) {
+                // Converte o texto vindo do input type="date" em data
+                retorno = java.sql.Date.valueOf(retornoStr); // formato yyyy-MM-dd
             }
 
-            // Instância objeto
-            Usuarios user = new Usuarios(
-                    0,
-                    request.getParameter("nome"),
-                    cpf,
-                    request.getParameter("email"),
-                    request.getParameter("telefone"),
-                    request.getParameter("login"),
-                    request.getParameter("senha"),
-                    request.getParameter("cargo"),
-                    request.getParameter("status"));
+            // Instância objeto: cria a Consulta com os dados que vieram do formulário.
+            Consultas cons = new Consultas(
+                    0,                                                         
+                    Integer.parseInt(request.getParameter("atendimento_id")),  // ID do atendimento escolhido
+                    request.getParameter("sintomas"),
+                    request.getParameter("diagnostico"),
+                    request.getParameter("encaminhamento"),
+                    request.getParameter("medicamentos"),
+                    request.getParameter("observacoes"),
+                    retorno,                                                  
+                    request.getParameter("profissional"));
 
-            //SALVAR - GRAVAR
-            UsuariosDAO userDAO = new UsuariosDAO();
+            // O método cadastrar() executa o INSERT.
+            ConsultasDAO consDAO = new ConsultasDAO();
+            boolean registrou = consDAO.cadastrar(cons);
 
-            if (userDAO.cadastrar(user) == true) {
-                out.println("<br> <b>Usuário cadastrado com sucesso!!!</b> ");
-            } else {
-                out.println("<br> <b>Usuário NÃO cadastrado! (login ou CPF já existe)</b> ");
-            }
-
-            // Saída / Processamento (a senha não é exibida)
-            out.println("<br><br> <b>Nome.....:</b> " + user.getNome());
-            out.println("<br> <b>CPF......:</b> " + (user.getCpf() == null ? "" : user.getCpf()));
-            out.println("<br> <b>E-mail...:</b> " + user.getEmail());
-            out.println("<br> <b>Telefone.:</b> " + user.getTelefone());
-            out.println("<br> <b>Login....:</b> " + user.getLogin());
-            out.println("<br> <b>Cargo....:</b> " + user.getCargo());
-            out.println("<br> <b>Status...:</b> " + user.getStatus());
+            // Se gravou, mostra a confirmação com o resumo
+            if (registrou) {
+                // Busca de novo para trazer o nome do paciente (JOIN).
+                cons = consDAO.consultarId(cons.getIdConsulta());
+                SimpleDateFormat fmtData = new SimpleDateFormat("dd/MM/yyyy");
         %>
-        
-        <p> <a href="index.html">Cadastrar outro usuário</a> | <a href="../index.html">Menu de Usuários</a> </p>
-        
+            <div class="mensagem mensagem-sucesso">Consulta registrada com sucesso!</div>
+            
+            <dl class="dados">
+                <dt>Paciente:</dt>
+                <dd><%= cons.getNomePaciente() %></dd>
+
+                <dt>Atendimento:</dt>
+                <dd>Nº <%= cons.getAtendimentoId() %></dd>
+
+                <dt>Diagnóstico:</dt>
+                <dd><%= cons.getDiagnostico() == null || cons.getDiagnostico().isEmpty() ? "—" : cons.getDiagnostico() %></dd>
+
+                <dt>Retorno:</dt>
+                <dd><%= cons.getRetorno() == null ? "—" : fmtData.format(cons.getRetorno()) %></dd>
+
+                <dt>Profissional:</dt>
+                <dd><%= cons.getProfissional() == null || cons.getProfissional().isEmpty() ? "—" : cons.getProfissional() %></dd>
+            </dl>
+        <%
+            } else {
+        %>
+            <div class="mensagem mensagem-erro">
+                Consulta NÃO registrada. Este atendimento pode já ter uma consulta.
+            </div>
+        <%
+            }
+        %>
+            <div class="acoes">
+                <a href="index.jsp" class="botao botao-primario">Registrar outra</a>
+                <a href="../index.html" class="botao botao-secundario">Menu de Consultas</a>
+            </div>
+        </div>
     </body>
 </html>

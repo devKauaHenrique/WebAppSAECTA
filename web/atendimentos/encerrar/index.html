@@ -1,7 +1,9 @@
 <!--  
     Document   : index.html
-    Created on : 30 de nov. de 2026, 15:20:05
-    Author     : Kauã Henrique
+    Created on : 03 de dez. de 2026, 20:02:39
+    Author     : Raquel Telles
+
+    Tela onde o usuario digita o ID do atendimento que quer ENCERRAR.
 -->
 
 <!DOCTYPE html>
@@ -19,12 +21,16 @@
             <div class="mensagem mensagem-aviso">
                 Atenção: o encerramento é permanente e não pode ser desfeito.
             </div>
-
+            
+            <!-- 
+                onsubmit: roda antes de enviar. 
+                confirm(): abre uma caixa de aviso de seguranca
+            -->
             <form method="post" action="atendimentos_ex.jsp" class="formulario formulario-simples"
                   onsubmit="return confirm('Tem certeza que deseja encerrar este atendimento? Essa ação não pode ser desfeita.');">
 
                 <div class="grupo">
-                    <label for="id_usuario">ID do atendimento</label>
+                    <label for="id_atendimento">ID do atendimento</label>
                     <input type="number" id="id_atendimento" name="id_atendimento" class="campo" min="1" autofocus required>
                 </div>
 

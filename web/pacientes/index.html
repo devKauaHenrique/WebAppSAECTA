@@ -1,7 +1,10 @@
 <!--  
-    Document   : index.html
+    Document   : index.html (Menu do modulo Pacientes)
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauê Lauredo
+
+    Menu principal do modulo de pacientes. Cada opcao e um link para uma
+    tela do modulo.
 -->
 
 <!DOCTYPE html>
@@ -12,10 +15,11 @@
         <link href="../styles/style.css" rel="stylesheet">
         <title>SAE-CTA - Pacientes</title>
     </head>
-     <body>
+    <body>
         <div class="container menu">
             <h2>Controle de Pacientes (Menu)</h2>
 
+            <!-- cadastrar um novo paciente -->
             <p>
                 <a href="cadastrar/index.html">
                     <span class="menu-icone">➕</span>
@@ -26,6 +30,7 @@
                 </a>
             </p>
 
+            <!-- alterar um paciente -->
             <p>
                 <a href="alterar/index.html">
                     <span class="menu-icone">✏️</span>
@@ -36,6 +41,7 @@
                 </a>
             </p>
 
+            <!-- excluir um paciente -->
             <p>
                 <a href="excluir/index.html" class="menu-perigo">
                     <span class="menu-icone">🗑️</span>
@@ -46,6 +52,7 @@
                 </a>
             </p>
 
+            <!-- listar os pacientes em uma tabela -->
             <p>
                 <a href="consultaGeral/pacientes_cons_geral.jsp">
                     <span class="menu-icone">📄</span>
@@ -55,7 +62,7 @@
                     </span>
                 </a>
             </p>
-
+            
             <div class="menu-voltar">
                 <a href="../dashboard.jsp">← Voltar ao Dashboard</a>
             </div>

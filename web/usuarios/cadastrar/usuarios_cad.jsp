@@ -2,8 +2,12 @@
     Document   : usuarios_cad.jsp
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauã Henrique
+
+    Recebe os dados enviados pelo formulário de cadastro, grava o novo usuário
+    no banco de dados e mostra o resultado.
 --%>
 
+<%-- Import das classes usadas --%>
 <%@page import="model.Usuarios"%>
 <%@page import="model.DAO.UsuariosDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -23,27 +27,32 @@
             request.setCharacterEncoding("UTF-8");
 
             // CPF vazio vira NULL
+            // Lê o CPF enviado pelo formulário.
+            // Se o campo vier vazio, troca por NULL para gravar NULL no banco
             String cpf = request.getParameter("cpf");
             if (cpf != null && cpf.trim().isEmpty()) {
                 cpf = null;
             }
 
             // Instância objeto
+            // Cria o objeto Usuarios com os dados que vieram do formulário.
             Usuarios user = new Usuarios(
-                    0,
-                    request.getParameter("nome"),
-                    cpf,
-                    request.getParameter("email"),
-                    request.getParameter("telefone"),
-                    request.getParameter("login"),
-                    request.getParameter("senha"),
-                    request.getParameter("cargo"),
-                    request.getParameter("status"));
+                    0,                                   // ID 0
+                    request.getParameter("nome"),        // Nome
+                    cpf,                                 // CPF
+                    request.getParameter("email"),       // E-mail
+                    request.getParameter("telefone"),    // Telefone
+                    request.getParameter("login"),       // Login
+                    request.getParameter("senha"),       // Senha
+                    request.getParameter("cargo"),       // Cargo
+                    request.getParameter("status"));     // Status
 
             // Salvar/Gravar usuário
+            // Chama o método cadastrar() que executa o INSERT.
             UsuariosDAO userDAO = new UsuariosDAO();
             boolean cadastrou = userDAO.cadastrar(user);
 
+            // IF e ELSE que confere se o usuário foi cadastrado ou não
             if (cadastrou) {
         %>
             <div class="mensagem mensagem-sucesso">Usuário cadastrado com sucesso!</div>
@@ -58,6 +67,7 @@
         %>
 
             <%-- Todos os dados exibidos, exceto id, senha e data do cadastro --%>
+            <%-- Nos campos opcionais: se estiver vazio (null ou ""), mostra um traço; senão, mostra o valor. --%>
             <dl class="dados">
                 <dt>Nome:</dt>
                 <dd><%= user.getNome() %></dd>

@@ -5,6 +5,8 @@
  */
 
 package model;
+
+// Import da classe usada para guardar datas (nascimento e cadastro)
 import java.util.Date;
 
 /*
@@ -14,23 +16,24 @@ import java.util.Date;
 
 public class Pacientes {
     // Atributos
-    private int idPaciente;
-    private String nome;
-    private String nomeSocial;
-    private String cpf;
-    private Date dataNascimento;
-    private String sexo;
-    private String telefone;
-    private String email;
-    private String endereco;
-    private String cidade;
-    private Date dataCadastro;
+    private int idPaciente;        // Chave primaria (gerada pelo banco no cadastro)
+    private String nome;           // Nome completo (obrigatorio)
+    private String nomeSocial;     // Nome social (opcional)
+    private String cpf;            // CPF (opcional, null quando nao informado)
+    private Date dataNascimento;   // Data de nascimento (opcional)
+    private String sexo;           // MASCULINO, FEMININO ou OUTRO
+    private String telefone;       // Telefone (opcional)
+    private String email;          // E-mail (opcional)
+    private String endereco;       // Endereco (opcional)
+    private String cidade;         // Cidade (opcional)
+    private Date dataCadastro;     // Data/hora do cadastro (preenchida pelo banco, nao vem do formulario)
     
     // Métodos Construtores
     public Pacientes(){
         
     }
     
+    // Construtor completo: cria o objeto ja com os dados do paciente.
     public Pacientes(int p_id, String p_nome, String p_nomeSocial, String p_cpf, Date p_dataNascimento, String p_sexo, 
                     String p_telefone, String p_email, String p_endereco, String p_cidade){
         this.idPaciente = p_id;

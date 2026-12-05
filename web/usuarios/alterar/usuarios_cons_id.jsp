@@ -2,8 +2,13 @@
     Document   : usuarios_cons_id.jsp
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauã Henrique
+
+    Recebe o ID digitado na tela de busca, consulta o usuário no banco de dados
+    e mostra um formulário já preenchido com os dados atuais para o usuário editar.
+    Ao salvar, os dados são enviados para o usuarios_alt.jsp.
 --%>
 
+<%-- Import das classes usadas --%>
 <%@page import="model.Usuarios"%>
 <%@page import="model.DAO.UsuariosDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -20,16 +25,23 @@
             <h2>Alterar Usuário</h2>
 
         <%
+            // O try/catch captura qualquer erro (ex.: ID vazio ou inválido)
+            // e mostra a mensagem na tela em vez de quebrar a página.
             try {
+            // Lê o ID enviado pelo formulário da tela de busca
+            // Se o ID não vier ou for inválido, ocorre erro e cai no catch.
             int id = Integer.parseInt(request.getParameter("id_usuario"));
 
+            // Chama o método consultarId() que executa o SELECT do usuário.
             UsuariosDAO userDAO = new UsuariosDAO();
             Usuarios user = userDAO.consultarId(id);
 
             // Verifica se encontrou o usuário (null = erro de banco)
+            // IF e ELSE que confere se o usuário foi encontrado ou não
             if (user == null || user.getIdUsuario() == 0) {
         %>
 
+            <%-- Usuário não existe: mostra o erro e um botão para pesquisar de novo --%>
             <div class="mensagem mensagem-erro">Usuário não encontrado.</div>
             <div class="acoes">
                 <a href="index.html" class="botao botao-secundario">Pesquisar novamente</a>
@@ -51,7 +63,7 @@
 
                 <div class="grupo">
                     <label for="cpf">CPF</label>
-                    <input type="text" id="cpf" name="cpf" class="campo" maxlength="14" inputmode="numeric"
+                    <input type="text" id="cpf" name="cpf" class="campo" maxlength="14"
                            value="<%= user.getCpf() == null ? "" : user.getCpf() %>">
                 </div>
 
@@ -109,14 +121,12 @@
 
        <%
             }
-
         } catch(Exception ex) {
         %>
             <div class="mensagem mensagem-erro">Erro: <%= ex %></div>
         <%
         }
         %>
-
             <div class="menu-voltar">
                 <a href="index.html">← Voltar à pesquisa</a>
             </div>

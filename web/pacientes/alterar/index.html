@@ -2,6 +2,8 @@
     Document   : index.html
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauê Lauredo
+
+    Tela de busca onde o usuario digita o ID do paciente que quer alterar.
 -->
 
 <!DOCTYPE html>
@@ -16,9 +18,11 @@
         <div class="container">
             <h2>Alterar Paciente</h2>
 
+            <!-- Envia o ID digitado por POST para a pagina JSP que consulta o paciente no banco -->
             <form method="post" action="pacientes_cons_id.jsp" class="formulario formulario-simples">
 
                 <div class="grupo">
+                    <!-- O atributo "for" faz com que clicar no texto foque o campo de digitar -->
                     <label for="id_paciente">ID do paciente</label>
                     <input type="number" id="id_paciente" name="id_paciente" class="campo" min="1" autofocus required>
                 </div>

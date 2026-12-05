@@ -2,6 +2,10 @@
     Document   : index.html
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauã Henrique
+
+    Tela de exclusao de usuario. O usuario do sistema digita o ID do usuario que quer
+    excluir e, depois de confirmar, o formulario envia o ID para o usuarios_ex.jsp,
+    que apaga o registro do banco.
 -->
 
 <!DOCTYPE html>
@@ -16,6 +20,8 @@
         <div class="container">
             <h2>Excluir Usuário</h2>
 
+            <!-- Avisa que a exclusao e permanente e que usuarios com
+                 atendimentos nao podem ser excluidos (a alternativa é mudar o status para Inativo) -->
             <div class="mensagem mensagem-aviso">
                 Atenção: a exclusão é permanente e não pode ser desfeita. Usuários com atendimentos
                 registrados não podem ser excluídos; nesse caso, altere o status para <b>Inativo</b>.
@@ -25,6 +31,7 @@
                   onsubmit="return confirm('Tem certeza que deseja excluir este usuário? Essa ação não pode ser desfeita.');">
 
                 <div class="grupo">
+                    <!-- O atributo "for" faz com que clicar no texto foque o campo de digitar -->
                     <label for="id_usuario">ID do usuário</label>
                     <input type="number" id="id_usuario" name="id_usuario" class="campo" min="1" autofocus required>
                 </div>

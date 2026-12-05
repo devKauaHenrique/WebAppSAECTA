@@ -1,18 +1,64 @@
+<!--  
+    Document   : index.html
+    Created on : 04 de dez. de 2026, 23:27:02
+    Author     : Abner Ferreira
+-->
+
 <!DOCTYPE html>
 <html>
     <head>
-        <title>SAE-CTA - Pacientes</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="../styles/style.css" rel="stylesheet">
+        <title>SAE-CTA - Consultas</title>
     </head>
     <body>
-        <div class="container">
-            <h2>Controle de Pacientes (Menu)</h2>
-            <p> <a href="cadastrar/index.html"> 1. Cadastrar Consultas </a> </p>
-            <p> <a href="alterar/index.html"> 2. Alterar Consultas </a> </p>
-            <p> <a href="excluir/index.html"> 3. Excluir Consultas </a> </p>
-            <p> <a href="consultaGeral/consultas_cons_geral.jsp"> 4. Listar Consultas </a> </p>
-            <p> <a href="../dashboard.jsp"> Voltar ao Dashboard </a> </p>
+        <div class="container menu">
+            <h2>Controle de Consultas (Menu)</h2>
+
+            <p>
+                <a href="cadastrar/index.jsp">
+                    <span class="menu-icone">➕</span>
+                    <span class="menu-texto">
+                        <strong>Registrar consulta</strong>
+                        <small>Registrar uma nova consulta</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="alterar/index.html">
+                    <span class="menu-icone">✏️</span>
+                    <span class="menu-texto">
+                        <strong>Atualizar consulta</strong>
+                        <small>Alterar consultas</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="encerrar/index.html" class="menu-perigo">
+                    <span class="menu-icone">🗑️</span>
+                    <span class="menu-texto">
+                        <strong>Encerrar Atendimento</strong>
+                        <small>Finalizar o status de atendimento</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="consultaGeral/consultas_cons_geral.jsp">
+                    <span class="menu-icone">📄</span>
+                    <span class="menu-texto">
+                        <strong>Histórico de Consultas</strong>
+                        <small>Ver todos as consultas cadastradas</small>
+                    </span>
+                </a>
+            </p>
+
+            <div class="menu-voltar">
+                <a href="../dashboard.jsp">← Voltar ao Dashboard</a>
+            </div>
         </div>
     </body>
 </html>

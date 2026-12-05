@@ -2,6 +2,10 @@
     Document   : index.html
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauã Henrique
+
+    Tela de busca onde o usuario digita o ID do usuario que quer alterar.
+    O formulario envia o ID para o usuarios_cons_id.jsp, que consulta o usuario
+    no banco e mostra o formulario de edicao.
 -->
 
 <!DOCTYPE html>
@@ -17,8 +21,8 @@
             <h2>Alterar Usuário</h2>
 
             <form method="post" action="usuarios_cons_id.jsp" class="formulario formulario-simples">
-
                 <div class="grupo">
+                    <!-- O atributo "for" faz com que clicar no texto foque o campo de digitar -->
                     <label for="id_usuario">ID do usuário</label>
                     <input type="number" id="id_usuario" name="id_usuario" class="campo" min="1" autofocus required>
                 </div>
