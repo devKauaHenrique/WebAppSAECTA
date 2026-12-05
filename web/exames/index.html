@@ -1,18 +1,74 @@
+<!--  
+    Document   : index.html
+    Created on : 05 de dez. de 2026, 10:23:07
+    Author     : Pedro Paulo
+-->
+
 <!DOCTYPE html>
 <html>
     <head>
-        <title>SAE-CTA - Pacientes</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="../styles/style.css" rel="stylesheet">
+        <title>SAE-CTA - Exames</title>
     </head>
     <body>
-        <div class="container">
-            <h2>Controle de Pacientes (Menu)</h2>
-            <p> <a href="cadastrar/index.html"> 1. Cadastrar Exames </a> </p>
-            <p> <a href="alterar/index.html"> 2. Alterar Exames </a> </p>
-            <p> <a href="excluir/index.html"> 3. Excluir Exames </a> </p>
-            <p> <a href="consultaGeral/exames_cons_geral.jsp"> 4. Listar Exames </a> </p>
-            <p> <a href="../dashboard.jsp"> Voltar ao Dashboard </a> </p>
+        <div class="container menu">
+            <h2>Controle de Exames (Menu)</h2>
+
+            <p>
+                <a href="cadastrar/index.jsp">
+                    <span class="menu-icone">➕</span>
+                    <span class="menu-texto">
+                        <strong>Solicitar Exame</strong>
+                        <small>Solicitar um exame em um atendimento aberto</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="resultado/index.html">
+                    <span class="menu-icone">🧪</span>
+                    <span class="menu-texto">
+                        <strong>Registrar Resultado</strong>
+                        <small>Lançar o resultado e concluir o exame</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="status/index.html">
+                    <span class="menu-icone">✏️</span>
+                    <span class="menu-texto">
+                        <strong>Alterar Status</strong>
+                        <small>Marcar como coletado ou cancelado</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="excluir/index.html" class="menu-perigo">
+                    <span class="menu-icone">🗑️</span>
+                    <span class="menu-texto">
+                        <strong>Excluir Solicitação</strong>
+                        <small>Remover uma solicitação feita por engano</small>
+                    </span>
+                </a>
+            </p>
+
+            <p>
+                <a href="consultaGeral/exames_cons_geral.jsp">
+                    <span class="menu-icone">📄</span>
+                    <span class="menu-texto">
+                        <strong>Consultar Exames</strong>
+                        <small>Ver os exames e acompanhar o status</small>
+                    </span>
+                </a>
+            </p>
+
+            <div class="menu-voltar">
+                <a href="../dashboard.jsp">← Voltar ao Dashboard</a>
+            </div>
         </div>
     </body>
 </html>

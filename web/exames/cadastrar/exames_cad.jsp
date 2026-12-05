@@ -1,62 +1,74 @@
 <%-- 
-    Document   : usuarios_cad
-    Created on : 30 de nov. de 2026, 16:24:56
-    Author     : Kauã Henrique
+    Document   : index.jsp
+    Created on : 05 de dez. de 2026, 10:39:53
+    Author     : Pedro Paulo
 --%>
 
-<%@page import="model.Usuarios"%>
-<%@page import="model.DAO.UsuariosDAO"%>
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="model.Exames"%>
+<%@page import="model.DAO.ExamesDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>SAE-CTA - Usuários</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="../../styles/style.css" rel="stylesheet">
+        <title>SAE-CTA - Solicitar Exame</title>
     </head>
     <body>
-        <h2>Controle de Usuários (CRTL) - CADASTRAR</h2>
-        
+        <div class="container medio">
+            <h2>Solicitar Exame</h2>
         <%
-            request.setCharacterEncoding("UTF-8"); 
+            request.setCharacterEncoding("UTF-8"); // SEMPRE a primeira linha
 
-            // CPF vazio vira NULL
-            String cpf = request.getParameter("cpf");
-            if (cpf != null && cpf.trim().isEmpty()) {
-                cpf = null;
-            }
-
-            // Instância objeto
-            Usuarios user = new Usuarios(
+            // Instância objeto (id 0: o banco gera sozinho; status SOLICITADO e data: o banco preenche)
+            Exames exame = new Exames(
                     0,
-                    request.getParameter("nome"),
-                    cpf,
-                    request.getParameter("email"),
-                    request.getParameter("telefone"),
-                    request.getParameter("login"),
-                    request.getParameter("senha"),
-                    request.getParameter("cargo"),
-                    request.getParameter("status"));
+                    Integer.parseInt(request.getParameter("atendimento_id")),
+                    request.getParameter("tipo_exame"),
+                    request.getParameter("laboratorio"),
+                    request.getParameter("observacoes"),
+                    request.getParameter("profissional_solicitante"));
 
-            //SALVAR - GRAVAR
-            UsuariosDAO userDAO = new UsuariosDAO();
+            // Gravar (o resultado é guardado UMA vez em uma variável)
+            ExamesDAO exameDAO = new ExamesDAO();
+            boolean solicitou = exameDAO.cadastrar(exame);
 
-            if (userDAO.cadastrar(user) == true) {
-                out.println("<br> <b>Usuário cadastrado com sucesso!!!</b> ");
-            } else {
-                out.println("<br> <b>Usuário NÃO cadastrado! (login ou CPF já existe)</b> ");
-            }
-
-            // Saída / Processamento (a senha não é exibida)
-            out.println("<br><br> <b>Nome.....:</b> " + user.getNome());
-            out.println("<br> <b>CPF......:</b> " + (user.getCpf() == null ? "" : user.getCpf()));
-            out.println("<br> <b>E-mail...:</b> " + user.getEmail());
-            out.println("<br> <b>Telefone.:</b> " + user.getTelefone());
-            out.println("<br> <b>Login....:</b> " + user.getLogin());
-            out.println("<br> <b>Cargo....:</b> " + user.getCargo());
-            out.println("<br> <b>Status...:</b> " + user.getStatus());
+            if (solicitou) {
+                // Busca de novo para trazer o nome do paciente e a data (JOIN)
+                exame = exameDAO.consultarId(exame.getIdExame());
+                SimpleDateFormat fmtData = new SimpleDateFormat("dd/MM/yyyy");
         %>
-        
-        <p> <a href="index.html">Cadastrar outro usuário</a> | <a href="../index.html">Menu de Usuários</a> </p>
-        
+            <div class="mensagem mensagem-sucesso">Exame solicitado com sucesso!</div>
+
+            <dl class="dados">
+                <dt>Exame nº:</dt>
+                <dd><%= exame.getIdExame() %></dd>
+
+                <dt>Paciente:</dt>
+                <dd><%= exame.getNomePaciente() %></dd>
+
+                <dt>Tipo de exame:</dt>
+                <dd><%= exame.getTipoExame() %></dd>
+
+                <dt>Status:</dt>
+                <dd><%= exame.getStatus() %></dd>
+
+                <dt>Solicitado em:</dt>
+                <dd><%= exame.getDataSolicitacao() == null ? "—" : fmtData.format(exame.getDataSolicitacao()) %></dd>
+            </dl>
+        <%
+            } else {
+        %>
+            <div class="mensagem mensagem-erro">Exame não solicitado. Verifique se o atendimento existe.</div>
+        <%
+            }
+        %>
+            <div class="acoes">
+                <a href="index.jsp" class="botao botao-primario">Solicitar outro</a>
+                <a href="../index.html" class="botao botao-secundario">Menu de Exames</a>
+            </div>
+        </div>
     </body>
 </html>

@@ -1,14 +1,4 @@
-/* =====================================================================
-    Direcao visual: o sistema e uma ferramenta de trabalho para equipe de
-    saude, usada o dia todo, com muitos formularios e tabelas. Por isso:
-      - fundo liso, bordas finas e cantos pouco arredondados;
-      - azul institucional (referencia ao visual de sistemas publicos);
-      - texto escuro com bom contraste, facil de ler;
-      - efeitos só quando ajudam (ex.: mudar a cor ao passar o mouse).
-===================================================================== */
-
 /* ---------- FONTE, RESET E VARIAVEIS ---------- */
-
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
 *{
@@ -19,23 +9,25 @@
 
 :root{
     /* Cores de base */
-    --fundo: #F1F3F5;          /* fundo da pagina (cinza bem claro) */
+    --fundo: #F2F6FC;          /* fundo da página (azul bem claro) */
     --superficie: #FFFFFF;     /* fundo dos cartões, campos e tabelas */
 
     /* Cores de texto */
-    --tinta: #1B2428;          /* texto principal (quase preto) */
-    --tinta-2: #55636B;        /* texto secundario (descrições, legendas) */
+    --tinta: #1B2430;          /* texto principal */
+    --tinta-2: #5A6878;        /* texto secundário (descrições, legendas) */
 
     /* Cores de linhas e bordas */
-    --linha: #D3DADF;          /* borda suave (divisórias, cartões) */
-    --linha-forte: #8A979E;    /* borda de campos e botões */
+    --linha: #DCE3EC;          /* borda suave */
+    --linha-forte: #94A3B8;    /* borda de campos e botões */
 
     /* Azul institucional: cor de destaque do sistema */
     --azul: #1351B4;           /* botões, links, foco */
     --azul-hover: #0C3F8F;     /* azul mais escuro, usado ao passar o mouse */
+    --azul-escuro: #0B2F6B;    /* títulos e cabeçalho da tabela */
+    --azul-medio: #5B9BE6;     /* azul mais vivo, só nos detalhes do fundo */
     --azul-claro: #EAF1FB;     /* fundo azul bem claro (hover de linhas e cards) */
 
-    /* Vermelho: exclusao e erros */
+    /* Vermelho: exclusão e erros */
     --perigo: #C4221A;
     --perigo-hover: #9E1A14;
     --perigo-claro: #FCEDEC;
@@ -50,29 +42,36 @@
     --aviso-claro: #FFF4CC;
     --aviso-borda: #B38600;
 
-    /* Arredondamento dos cantos: dois tamanhos, para manter o padrao */
-    --raio: .25rem;            /* campos, botoes, selos */
-    --raio-grande: .375rem;    /* cartoes e blocos maiores */
+    /* Arredondamento dos cantos: três tamanhos, para manter o padrão */
+    --raio: .625rem;           /* campos, botões, selos */
+    --raio-grande: 1rem;       /* cartões e blocos maiores */
+    
+    /* Sombra suave*/
+    --sombra: 0 .75rem 2rem rgba(19,81,180,.10);
 }
 
 /* ---------- ESTRUTURA DA PAGINA ---------- */
 body{
-    font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;   /* fontes reserva, caso a primeira falhe */
+    font-family: "Montserrat", "Segoe UI", system-ui, sans-serif;   /* fontes reserva, caso a primeira falhe */
     font-size: 1rem;
-    line-height: 1.5;              /* altura da linha*/
+    line-height: 1.5;              
     color: var(--tinta);
-    background: var(--fundo);
-    min-height: 100vh;             /* ocupa pelo menos a altura inteira da tela*/
+    min-height: 100vh;             /* ocupa pelo menos a altura inteira da tela */
     padding: 2.5rem 1rem;
+    background: radial-gradient(circle at top left, rgba(19,81,180,.12), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(91,155,230,.14), transparent 60%),
+                var(--fundo);
+    background-attachment: fixed;
 }
 
 .container{
     width: min(100%, 34rem);
     margin: 0 auto 2rem;
-    padding: 2rem;
+    padding: 2.25rem 2.5rem;
     background: var(--superficie);
     border: .0625rem solid var(--linha);
     border-radius: var(--raio-grande);
+    box-shadow: var(--sombra);
 }
 
 /* Variacoes de largura do cartao*/
@@ -85,15 +84,24 @@ body{
     overflow-x: auto;              /* se o conteudo for mais largo, aparece barra de rolagem */
 }
 
-/* Titulos das telas alinhados a esquerda, com uma linha embaixo que separa o titulo do conteúdo. */
+/* Titulos alinhados a esquerda, com uma linha embaixo que separa o titulo do conteúdo. */
 h2{
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.25;
-    color: var(--tinta);
+    text-align: center;
+    color: var(--azul-escuro);
     margin-bottom: 1.5rem;
-    padding-bottom: .75rem;
-    border-bottom: .0625rem solid var(--linha);
+}
+
+h2::after{
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: .1875rem;
+    margin: .6rem auto 0;
+    background: var(--azul);
+    border-radius: 999rem;
 }
 
 p{
@@ -110,7 +118,7 @@ a{
     text-decoration: underline;
     text-decoration-thickness: .0625rem;
     text-underline-offset: .15rem;
-    transition: color .15s;
+    transition: color .2s;
 }
 
 a:hover{
@@ -124,12 +132,13 @@ a:focus-visible,
 .campo:focus-visible,
 .campo-login:focus-visible{
     outline: .125rem solid var(--azul);
-    outline-offset: .125rem;
+    outline-offset: .15rem;
 }
 
 .marca{
-    font-size: 1.35rem;
+    font-size: 1.4rem;
     font-weight: 700;
+    letter-spacing: .05rem;
     color: var(--azul);
 }
 
@@ -140,25 +149,25 @@ a:focus-visible,
 }
 
 /* ---------- FORMULARIOS: CAMPOS E BOTÕES ---------- */
-
 .campo,
 .campo-login{
     display: block;
     width: 100%;
-    min-height: 2.5rem;            
-    margin-top: .35rem;
-    padding: .5rem .75rem;
+    min-height: 2.75rem;          
+    margin-top: .4rem;
+    padding: .65rem .9rem;
     border: .0625rem solid var(--linha-forte);
     border-radius: var(--raio);
     background: var(--superficie);
     color: var(--tinta);
-    font: inherit;                 /* herda a fonte do resto da pagina */
-    transition: border-color .15s;
+    font: inherit;                 /* herda a fonte do resto da página */
+    font-size: .95rem;
+    transition: border-color .2s, box-shadow .2s;
 }
 
 textarea.campo{
     min-height: 6rem;
-    resize: vertical;              /* o usuario so pode aumentar para baixo, sem quebrar o layout */
+    resize: vertical;              /* o usuário só pode aumentar para baixo, sem quebrar o layout */
 }
 
 .campo:hover,
@@ -169,11 +178,13 @@ textarea.campo{
 /* Campo selecionado */
 .campo:focus,
 .campo-login:focus{
+    outline: none;
     border-color: var(--azul);
+    box-shadow: 0 0 0 .2rem rgba(19,81,180,.15);
 }
 
 .campo::placeholder{
-    color: #6B7880;
+    color: #6B7A8C;
 }
 
 .campo-data{
@@ -182,20 +193,23 @@ textarea.campo{
 
 .botao{
     display: inline-block;
-    padding: .6rem 1.25rem;
+    padding: .75rem 1.5rem;
     border: .0625rem solid transparent;
     border-radius: var(--raio);
     font: inherit;
     font-weight: 600;
     text-align: center;
-    text-decoration: none;       
+    text-decoration: none;
     cursor: pointer;
-    transition: background-color .15s, border-color .15s, color .15s;
+    transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s;
 }
 
-/* durante o clique: o botao desce 1px*/
+.botao:hover{
+    transform: translateY(-.1rem);
+}
+
 .botao:active{
-    transform: translateY(.0625rem);
+    transform: translateY(0);
 }
 
 /* Botão primario (acao principal: Salvar, Cadastrar, Pesquisar).*/
@@ -212,6 +226,7 @@ a.botao-primario:hover{
     background: var(--azul-hover);
     border-color: var(--azul-hover);
     color: #fff;
+    box-shadow: var(--sombra);
 }
 
 /* Botao secundario (ação de apoio: Limpar, Voltar, Menu) */
@@ -240,6 +255,7 @@ a.botao-secundario:hover{
 .botao-perigo:hover{
     background: var(--perigo-hover);
     border-color: var(--perigo-hover);
+    box-shadow: 0 .75rem 2rem rgba(196,34,26,.18);
 }
 
 /* Grupo de botões: flexbox coloca os botoes lado a lado, com espaco entre eles.
@@ -247,12 +263,12 @@ a.botao-secundario:hover{
 .acoes{
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: .75rem;
     margin-top: 1.5rem;
 }
 
 /* ---------- TELAS: LOGIN, DASHBOARD E MENUS ---------- */
-
 body.pagina-login{
     display: flex;
     align-items: center;           /* centraliza na vertical */
@@ -263,6 +279,11 @@ body.pagina-login .container{
     width: min(100%, 26rem);       /* cartao mais estreito que o padrão */
     margin: 0;
 }
+
+.pagina-login p{
+    text-align: left;
+}
+
 
 .dashboard{
     width: min(100%, 60rem);
@@ -276,29 +297,31 @@ body.pagina-login .container{
     flex-wrap: wrap;
     gap: 1rem;
     margin-bottom: 1.5rem;
-    padding: 1rem 1.5rem;
+    padding: 1.1rem 1.75rem;
     background: var(--superficie);
     border: .0625rem solid var(--linha);
     border-radius: var(--raio-grande);
+    box-shadow: var(--sombra);
 }
 
 .saudacao{
-    margin: .125rem 0 0;
+    margin: .25rem 0 0;
+    font-size: .9rem;
     color: var(--tinta-2);
 }
 
 .saudacao b{
-    color: var(--tinta);           /* o primeiro nome do usuario fica em destaque */
+    color: var(--azul-escuro);           /* o primeiro nome do usuario fica em destaque */
 }
 
 .botao-sair{
-    padding: .5rem 1rem;
+    padding: .55rem 1.1rem;
     border: .0625rem solid var(--perigo);
     border-radius: var(--raio);
     color: var(--perigo);
     font-weight: 600;
     text-decoration: none;
-    transition: background-color .15s, color .15s;
+    transition: background-color .2s, color .2s;
 }
 
 .botao-sair:hover{
@@ -307,10 +330,10 @@ body.pagina-login .container{
 }
 
 .cards{
-    list-style: none;            
+    list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
     width: 100%;
     margin: 0 auto;
 }
@@ -318,19 +341,20 @@ body.pagina-login .container{
 .cards a{
     display: block;
     height: 100%;                  /* todos os cards da mesma linha ficam com a mesma altura */
-    padding: 1.25rem 1.5rem;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
     color: var(--tinta);
     text-decoration: none;
     background: var(--superficie);
     border: .0625rem solid var(--linha);
-    border-left: .25rem solid var(--azul);
     border-radius: var(--raio-grande);
-    transition: background-color .15s, border-color .15s;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
 }
 
 .cards a:hover{
-    background: var(--azul-claro);
+    transform: translateY(-.25rem);
     border-color: var(--azul);
+    box-shadow: var(--sombra);
     color: var(--tinta);
 }
 
@@ -339,18 +363,20 @@ body.pagina-login .container{
 }
 
 .card-icone{
-    font-size: 1.75rem;
+    font-size: 2.25rem;
     line-height: 1;
     margin-bottom: .75rem;
 }
 
 .card-titulo{
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    margin-bottom: .125rem;
+    color: var(--azul-escuro);
+    margin-bottom: .25rem;
 }
 
 .card-desc{
+    font-size: .85rem;
     color: var(--tinta-2);
 }
 
@@ -363,17 +389,19 @@ body.pagina-login .container{
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: .875rem 1rem;
+    padding: .9rem 1.1rem;
     border: .0625rem solid var(--linha);
     border-radius: var(--raio);
     color: var(--tinta);
     text-decoration: none;
-    transition: background-color .15s, border-color .15s;
+    transition: transform .2s, border-color .2s, background-color .2s, box-shadow .2s;
 }
 
 .menu p a:hover{
+    transform: translateY(-.1rem);
     background: var(--azul-claro);
     border-color: var(--azul);
+    box-shadow: var(--sombra);
     color: var(--tinta);
 }
 
@@ -381,38 +409,56 @@ body.pagina-login .container{
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 2.5rem;
-    height: 2.5rem;
-    font-size: 1.25rem;
-    border: .0625rem solid var(--linha);
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.35rem;
     border-radius: var(--raio);
-    background: var(--fundo);
+    background: var(--azul-claro);
+    transition: background-color .2s;
+}
+
+.menu p a:hover .menu-icone{
+    background: var(--superficie);
 }
 
 .menu-texto strong{
     display: block;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .menu-texto small{
     display: block;
-    font-size: .9rem;
+    font-size: .8rem;
     color: var(--tinta-2);
 }
 
 .menu p a.menu-perigo:hover{
     background: var(--perigo-claro);
     border-color: var(--perigo);
+    box-shadow: 0 .75rem 2rem rgba(196,34,26,.12);
+}
+
+.menu p a.menu-perigo:hover .menu-icone{
+    background: var(--superficie);
 }
 
 .menu-voltar{
     margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: .0625rem solid var(--linha);
+    text-align: center;
+}
+
+.menu-voltar a{
+    font-size: .9rem;
+    color: var(--tinta-2);
+    text-decoration: none;
+}
+
+.menu-voltar a:hover{
+    color: var(--azul);
+    text-decoration: underline;
 }
 
 /* ---------- FORMULARIO EM GRADE, MENSAGENS, TABELA E LISTAGENS ---------- */
-
 /* Formulario em 2 colunas (CSS Grid). */
 .formulario{
     display: grid;
@@ -429,6 +475,7 @@ body.pagina-login .container{
 /* Texto que descreve cada campo */
 .formulario label{
     display: block;
+    font-size: .85rem;
     font-weight: 600;
 }
 
@@ -454,11 +501,11 @@ body.pagina-login .container{
 
 .mensagem{
     margin-bottom: 1.5rem;
-    padding: .75rem 1rem;
-    border: .0625rem solid;     
-    border-left-width: .25rem;
+    padding: .9rem 1.1rem;
+    border: .0625rem solid;      
     border-radius: var(--raio);
-    font-weight: 500;
+    font-size: .9rem;
+    font-weight: 600;
 }
 
 .mensagem-sucesso{
@@ -489,25 +536,31 @@ body.pagina-login .container{
 table{
     width: 100%;
     border-collapse: collapse;
+    font-size: .9rem;
     font-variant-numeric: tabular-nums;
 }
 
 /* Cabecalho da tabela */
 th{
-    padding: .75rem .875rem;
-    background: #E8ECEF;
-    color: var(--tinta);
+    padding: .9rem;
+    background: var(--azul-escuro);
+    color: #fff;
     text-align: left;
-    font-size: .9rem;
-    font-weight: 700;
-    border-bottom: .125rem solid var(--linha-forte);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .03rem;
 }
 
 td{
-    padding: .75rem .875rem;
+    padding: .8rem .9rem;
     border-bottom: .0625rem solid var(--linha);
     color: var(--tinta);
     vertical-align: top;
+}
+
+/* Linhas alternadas em azul claro */
+tr:nth-child(even) td{
+    background: rgba(19,81,180,.04);
 }
 
 tr:hover td{
@@ -521,20 +574,19 @@ tr:hover td{
 .dados{
     display: grid;
     grid-template-columns: max-content 1fr;
-    gap: .5rem 1.5rem;
+    gap: .75rem 1.5rem;
     margin-bottom: 1.5rem;
-    padding-top: 1rem;
-    border-top: .0625rem solid var(--linha);
 }
 
 .dados dt{
     font-weight: 600;
-    color: var(--tinta-2);
+    color: var(--azul-escuro);
 }
 
 /* anywhere quebra textos longos em vez de
    estourar o cartao */
 .dados dd{
+    color: var(--tinta-2);
     overflow-wrap: anywhere;
 }
 
@@ -545,15 +597,16 @@ tr:hover td{
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
 }
 
 .contagem{
+    font-size: .9rem;
     color: var(--tinta-2);
 }
 
 .contagem b{
-    color: var(--tinta);
+    color: var(--azul-escuro);
 }
 
 /* Moldura da tabela: a rolagem horizontal fica so nela (e nao na pagina
@@ -561,7 +614,7 @@ tr:hover td{
 .tabela-rolagem{
     overflow-x: auto;
     border: .0625rem solid var(--linha);
-    border-radius: var(--raio);
+    border-radius: var(--raio-grande);
 }
 
 .tabela-rolagem table{
@@ -581,7 +634,8 @@ tr:hover td{
 
 .linha-secundaria{
     display: block;
-    font-size: .9rem;
+    margin-top: .15rem;
+    font-size: .8rem;
     color: var(--tinta-2);
 }
 
@@ -589,18 +643,19 @@ tr:hover td{
 .col-id{
     width: 3rem;
     font-weight: 700;
+    color: var(--azul-escuro);
 }
 
 /* Link "Editar" da tabela, com aparencia de botao pequeno */
 .link-acao{
     display: inline-block;
-    padding: .25rem .75rem;
+    padding: .4rem .9rem;
     border: .0625rem solid var(--linha-forte);
     border-radius: var(--raio);
-    color: var(--azul);
+    font-size: .85rem;
     font-weight: 600;
     text-decoration: none;
-    transition: background-color .15s, border-color .15s;
+    transition: border-color .2s, background-color .2s;
 }
 
 .link-acao:hover{
@@ -608,24 +663,25 @@ tr:hover td{
     background: var(--azul-claro);
 }
 
-/* Estado vazio (nenhum registro cadastrado): caixa tracejada com um botao
-   que leva o usuario a cadastrar o primeiro. */
 .vazio{
     padding: 2rem;
+    text-align: center;
     border: .0625rem dashed var(--linha-forte);
     border-radius: var(--raio-grande);
 }
 
 .vazio p{
+    margin-left: auto;
+    margin-right: auto;
     color: var(--tinta-2);
 }
 
 .selo{
     display: inline-block;
-    padding: .125rem .625rem;
+    padding: .15rem .7rem;
     border: .0625rem solid;
-    border-radius: var(--raio);
-    font-size: .9rem;
+    border-radius: 999rem;      
+    font-size: .8rem;
     font-weight: 600;
 }
 
