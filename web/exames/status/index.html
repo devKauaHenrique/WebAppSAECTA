@@ -1,0 +1,50 @@
+<!--  
+    Document   : index.html
+    Created on : 05 de dez. de 2026, 11:15:21
+    Author     : Pedro Paulo
+-->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="../../styles/style.css" rel="stylesheet">
+        <title>SAE-CTA - Alterar Status do Exame</title>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Alterar Status do Exame</h2>
+
+            <div class="mensagem mensagem-aviso">
+                Para concluir um exame, use <b>Registrar Resultado</b>. Exame concluído ou cancelado não muda mais.
+            </div>
+
+            <form method="post" action="exames_status.jsp" class="formulario formulario-simples">
+
+                <div class="grupo">
+                    <label for="id_exame">ID do Exame</label>
+                    <input type="number" id="id_exame" name="id_exame" class="campo" min="1" autofocus required>
+                </div>
+
+                <div class="grupo">
+                    <label for="novo_status">Novo status</label>
+                    <select id="novo_status" name="novo_status" class="campo" required>
+                        <option value="SOLICITADO">Solicitado</option>
+                        <option value="COLETADO">Coletado</option>
+                        <option value="CANCELADO">Cancelado</option>
+                    </select>
+                </div>
+
+                <div class="acoes">
+                    <input type="submit" value="Alterar status" class="botao botao-primario">
+                    <input type="reset" value="Limpar" class="botao botao-secundario">
+                </div>
+            </form>
+
+            <div class="menu-voltar">
+                <a href="../index.html">← Voltar ao menu</a>
+            </div>
+        </div>
+    </body>
+</html>

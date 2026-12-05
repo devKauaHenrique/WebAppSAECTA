@@ -136,8 +136,9 @@
             <% if (cadastrou) { %>
                 <a href="index.html" class="botao botao-primario">Cadastrar outro paciente</a>
                 <a href="../index.html" class="botao botao-secundario">Menu de Pacientes</a>
-                <a href="javascript:history.back()" class="botao botao-primario">Voltar e corrigir</a>
-                <a href="../index.html" class="botao botao-secundario">Menu de Pacientes</a>
+            <% } else { %>
+            <a href="javascript:history.back()" class="botao botao-primario">Voltar e corrigir</a>
+            <a href="../index.html" class="botao botao-secundario">Menu de Pacientes</a>
             <% } %>
             </div>
         </div>
