@@ -5,6 +5,8 @@
  */
 
 package model;
+
+// Import da classe usada para guardar a data de cadastro
 import java.util.Date;
 
 /*
@@ -14,24 +16,26 @@ import java.util.Date;
 
 public class Usuarios {
     // Atributos
-    private int idUsuario;
-    private String nome;
-    private String cpf;
-    private String email;
-    private String telefone;
-    private String login;
-    private String senha;
-    private String cargo;
-    private String status;
-    private Date dataCadastro;
+    private int idUsuario;         // Chave primaria (gerada pelo banco no cadastro)
+    private String nome;           // Nome completo (obrigatorio)
+    private String cpf;            // CPF (opcional, null quando nao informado)
+    private String email;          // E-mail (opcional)
+    private String telefone;       // Telefone (opcional)
+    private String login;          // Login usado para entrar no sistema (obrigatorio, nao repete)
+    private String senha;          // Senha de acesso (obrigatoria no cadastro)
+    private String cargo;          // DIRETOR, ADMINISTRATIVO, ENFERMEIRO ou MEDICO
+    private String status;         // ATIVO ou INATIVO (so usuario ATIVO consegue logar)
+    private Date dataCadastro;     // Data/hora do cadastro (preenchida pelo banco, nao vem do formulario)
     
     // Métodos Construtores
     public Usuarios() {
     }
     
+    // Construtor completo: cria o objeto ja com os dados do usuario.
     public Usuarios(int p_id, String p_nome, String p_cpf, String p_email, String p_telefone,
                     String p_login, String p_senha, String p_cargo, String p_status) {
         
+        // this.atributo = parametro: guarda o valor recebido dentro do objeto
         this.idUsuario = p_id;
         this.nome = p_nome;
         this.cpf = p_cpf;
@@ -80,11 +84,15 @@ public class Usuarios {
         this.status = p_status; 
     }
     
+    // So tem setter (e nao esta no construtor completo): o DAO preenche
+    // este campo ao ler o usuario do banco.
     public void setDataCadastro(Date p_data) { 
         this.dataCadastro = p_data; 
     }
     
     // Métodos Getters
+    // Getters: devolvem o valor de um atributo. Sao usados nos JSPs,
+    // por exemplo user.getNome() para mostrar o nome na tela.
     public int getIdUsuario() { 
         return this.idUsuario; 
     }

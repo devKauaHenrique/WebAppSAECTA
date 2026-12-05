@@ -2,8 +2,12 @@
     Document   : pacientes_cons_geral.jsp
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauê Lauredo
+
+    Consulta todos os pacientes cadastrados no banco de dados e mostra
+    o resultado em uma tabela. Cada linha tem um link para editar o paciente.
 --%>
 
+<%-- Import das classes usadas --%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.ArrayList"%>
 <%@page import="java.text.SimpleDateFormat"%>
@@ -22,18 +26,18 @@
         <div class="container largo">
             <h2>Pacientes cadastrados</h2>
         <%
-            request.setCharacterEncoding("UTF-8"); //Encoding "UTF-8"
+            request.setCharacterEncoding("UTF-8");
 
             // Consultar geral
+            // Chama o método consultaGeral() que executa o SELECT de todos os pacientes.
             PacientesDAO pacDAO = new PacientesDAO();
             List<Pacientes> lista = pacDAO.consultaGeral();
 
-            // Formatos de data
+            // Formatos de data usados para mostrar as datas na tela
             SimpleDateFormat fmtData     = new SimpleDateFormat("dd/MM/yyyy");
-            SimpleDateFormat fmtDataHora = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
             SimpleDateFormat fmtHora = new SimpleDateFormat("HH:mm");
 
-            // lista é null se o banco deu erro (ver Output do NetBeans)
+            // lista é null se o banco deu erro
             if (lista == null) {
         %>
             <div class="mensagem mensagem-erro">
@@ -42,6 +46,7 @@
         <%
             } else if (lista.isEmpty()) {
         %>
+            <%-- banco funcionou, mas não há ninguém cadastrado. Oferece botão para cadastrar --%>
             <div class="vazio">
                 <p>Nenhum paciente cadastrado ainda.</p>
                 <a href="../cadastrar/index.html" class="botao botao-primario">Cadastrar o primeiro paciente</a>
@@ -49,13 +54,13 @@
         <%
             } else {
         %>
+            <%-- há pacientes --%>
             <div class="barra-lista">
                 <span class="contagem">
                     <b><%= lista.size() %></b> <%= lista.size() == 1 ? "paciente cadastrado" : "pacientes cadastrados" %>
                 </span>
                 <a href="../cadastrar/index.html" class="botao botao-primario">+ Novo paciente</a>
             </div>
-
             <div class="tabela-rolagem">
     <table>
         <tr>
@@ -69,9 +74,11 @@
             <th>Ações</th>
         </tr>
     <%
+        // Percorre a lista: cada volta do for cria uma linha da tabela com um paciente (p)
         for (Pacientes p : lista) {
 
             // CPF salvo só com números vira 000.000.000-00 na tela
+            // matches("\\d{11}") confere se tem exatamente 11 dígitos de número de telefone.
             String cpfExib = p.getCpf() == null ? "" : p.getCpf();
             if (cpfExib.matches("\\d{11}")) {
                 cpfExib = cpfExib.substring(0, 3) + "." + cpfExib.substring(3, 6) + "."
@@ -99,7 +106,7 @@
                 <span class="linha-principal"><%= p.getTelefone() == null ? "" : p.getTelefone() %></span>
                 <span class="linha-secundaria"><%= p.getEmail() == null ? "" : p.getEmail() %></span>
             </td>
-
+            
             <td>
                 <span class="linha-principal"><%= p.getEndereco() == null ? "" : p.getEndereco() %></span>
                 <span class="linha-secundaria"><%= p.getCidade() == null ? "" : p.getCidade() %></span>
@@ -116,11 +123,11 @@
                 <a href="../alterar/pacientes_cons_id.jsp?id_paciente=<%= p.getIdPaciente() %>" class="link-acao">Editar</a>
             </td>
         </tr>
-    <%
-        }
-    %>
-    </table>
-</div>
+            <%
+                }
+            %>
+            </table>
+        </div>
         <%
             }
         %>

@@ -2,6 +2,9 @@
     Document   : index.html
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauã Henrique
+
+    Tela de cadastro de usuario. O usuario do sistema preenche os dados e o formulario
+    envia tudo para o usuarios_cad.jsp, que grava o novo usuario no banco.
 -->
 
 <!DOCTYPE html>
@@ -25,7 +28,7 @@
 
                 <div class="grupo">
                     <label for="cpf">CPF</label>
-                    <input type="text" id="cpf" name="cpf" class="campo" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+                    <input type="text" id="cpf" name="cpf" class="campo" placeholder="000.000.000-00" maxlength="14">
                 </div>
 
                 <div class="grupo">
@@ -39,6 +42,7 @@
                 </div>
 
                 <div class="grupo">
+                    <!-- Login obrigatorio, usado para entrar no sistema. -->
                     <label for="login">Login <span class="obrigatorio">*</span></label>
                     <input type="text" id="login" name="login" class="campo" maxlength="50" autocomplete="off" required>
                 </div>
@@ -59,6 +63,7 @@
                 </div>
 
                 <div class="grupo">
+                    <!-- Status do usuario: "Ativo" ja vem selecionado por ser a primeira opcao -->
                     <label for="status">Status</label>
                     <select id="status" name="status" class="campo">
                         <option value="ATIVO">Ativo</option>

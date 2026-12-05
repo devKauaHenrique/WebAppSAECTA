@@ -1,12 +1,17 @@
 <%-- 
-    Document   : usuarios_ex.jsp
-    Created on : 30 de nov. de 2026, 15:20:05
-    Author     : Kauã Henrique
+    Document   : atendimentos_ex.jsp
+    Created on : 03 de dez. de 2026, 20:04:22
+    Author     : Raquel Telles
+
+    Recebe o ID digitado na tela de encerramento, pede ao AtendimentosDAO que
+    encerre esse atendimento e mostra se deu certo ou não.
 --%>
 
+<%-- Imports usados nesta página --%>
 <%@page import="model.Atendimentos"%>
 <%@page import="model.DAO.AtendimentosDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -22,10 +27,10 @@
         <%
             request.setCharacterEncoding("UTF-8");
 
-            // Entrada
+            // Lê o ID enviado pelo formulário
             int id = Integer.parseInt(request.getParameter("id_atendimento"));
             
-            // Apagar pelo ID
+            // Chama o método encerrar(), que executa o UPDATE.
             AtendimentosDAO atendDAO = new AtendimentosDAO();
 
             if (atendDAO.encerrar(id)) {

@@ -1,15 +1,39 @@
-<!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+<!--  
+    Document   : index.html
+    Created on : 04 de dez. de 2026, 23:10:13
+    Author     : Abner Ferreira
+
+    O usuario digita o ID para abrir o formulario de edicao da consulta.
 -->
+
+<!DOCTYPE html>
 <html>
     <head>
-        <title>TODO supply a title</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="../../styles/style.css" rel="stylesheet">
+        <title>SAE-CTA - Alterar Consulta</title>
     </head>
     <body>
-        <div>TODO write content</div>
+        <div class="container">
+            <h2>Alterar Consulta</h2>
+
+            <form method="post" action="consultas_cons_id.jsp" class="formulario formulario-simples">
+                <div class="grupo">
+
+                    <!-- O for faz com que clicar no texto foca o campo -->
+                    <label for="id_consulta">ID da Consulta</label>
+                    <input type="number" id="id_consulta" name="id_atendimento" class="campo" min="1" autofocus required>
+                </div>
+                
+                <div class="acoes">
+                    <input type="submit" value="Pesquisar" class="botao botao-primario">
+                    <input type="reset" value="Limpar" class="botao botao-secundario">
+                </div>
+            </form>
+
+            <div class="menu-voltar">
+                <a href="../index.html">← Voltar ao menu</a>
+            </div>
+        </div>
     </body>
-</html>

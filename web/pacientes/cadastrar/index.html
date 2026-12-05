@@ -2,6 +2,9 @@
     Document   : index.html
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauê Lauredo
+
+    Tela de cadastro de paciente. O usuario preenche os dados e o formulario
+    envia tudo para o pacientes_cad.jsp, que grava o paciente no banco.
 -->
 
 <!DOCTYPE html>
@@ -17,20 +20,20 @@
             <h2>Cadastrar Paciente</h2>
 
             <form method="post" action="pacientes_cad.jsp" class="formulario">
-
                 <div class="grupo grupo-cheio">
                     <label for="nome">Nome <span class="obrigatorio">*</span></label>
                     <input type="text" id="nome" name="nome" class="campo" maxlength="100" required>
                 </div>
 
                 <div class="grupo grupo-cheio">
+                    <!-- Campo opcional: pode ficar em branco -->
                     <label for="nomeSocial">Nome social</label>
                     <input type="text" id="nomeSocial" name="nomeSocial" class="campo" maxlength="100">
                 </div>
 
                 <div class="grupo">
                     <label for="cpf">CPF</label>
-                    <input type="text" id="cpf" name="cpf" class="campo" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+                    <input type="text" id="cpf" name="cpf" class="campo" placeholder="000.000.000-00" maxlength="14">
                 </div>
 
                 <div class="grupo">

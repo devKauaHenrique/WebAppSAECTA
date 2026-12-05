@@ -1,16 +1,21 @@
 <%-- 
     Document   : index.jsp
-    Created on : 03 de dez. de 2026, 19:34:35
-    Author     : Raquel Telles
+    Created on : 04 de dez. de 2026, 23:13:24
+    Author     : Abner Ferreira
+
+    Mostra o formulário para registrar uma nova consulta.
+    - Só quem está logado pode registrar consulta.
+    - Cada atendimento tem no máximo UMA consulta: por isso a lista só mostra
+      atendimentos ABERTOS que ainda não têm consulta;
+    - Ao clicar em "Registrar consulta", os dados vão para o consultas_cad.jsp,
 --%>
 
+<%-- Imports das classes usadas nesta página --%>
+<%@page import="java.text.SimpleDateFormat"%>
 <%@page import="java.util.List"%>
 <%@page import="model.Usuarios"%>
-<%@page import="model.Pacientes"%>
-<%@page import="model.DAO.PacientesDAO"%>
-<%@page import="model.DAO.UsuariosDAO"%>
 <%@page import="model.Atendimentos"%>
-<%@page import="model.DAO.AtendimentosDAO"%>
+<%@page import="model.DAO.ConsultasDAO"%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -19,88 +24,113 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="../../styles/style.css" rel="stylesheet">
-        <title>SAE-CTA - Abrir Atendimento</title>
+        <title>SAE-CTA - Registrar Consulta</title>
     </head>
     <body>
         <div class="container medio">
-            <h2>Abrir Atendimento</h2>
+            <h2>Registrar Consulta</h2>
         <%
-            // Quem está logado será o responsável pelo atendimento
+            // O profissional começa preenchido com quem está logado.
+            // Pega da sessão o usuário que fez login (gravado pelo login_valida.jsp).
+            // Se ninguém estiver logado, o resultado é null.
             Usuarios logado = (Usuarios) session.getAttribute("usuarioLogado");
+            
+            // O resultado é null se o banco deu erro.
+            List<Atendimentos> disponiveis = new ConsultasDAO().consultaAtendimentosDisponiveis();
 
-            // Pacientes para o <select>
-            List<Pacientes> pacientes = new PacientesDAO().consultaGeral();
+            // Formato de data e hora usado no texto de cada opção da lista
+            SimpleDateFormat fmt = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 
+            // Ninguém logado não deixa registrar consulta.
             if (logado == null) {
         %>
-            <div class="mensagem mensagem-erro">Faça login antes de abrir um atendimento.</div>
+            <div class="mensagem mensagem-erro">Faça login antes de registrar uma consulta.</div>
             <div class="acoes"><a href="../../index.jsp" class="botao botao-secundario">Ir para o login</a></div>
         <%
-            } else if (pacientes == null || pacientes.isEmpty()) {
+            // Sem atendimento disponível não há para quem registrar consulta.
+            // A lista é null quando o banco falhou, ou vazia quando não há atendimentos.
+            } else if (disponiveis == null || disponiveis.isEmpty()) {
         %>
-            <div class="mensagem mensagem-erro">Cadastre ao menos um paciente antes de abrir um atendimento.</div>
+            <div class="mensagem mensagem-aviso">Não há atendimentos abertos sem consulta.</div>
+            <div class="acoes">
+                <a href="../../atendimentos/cadastrar/index.jsp" class="botao botao-primario">Abrir um atendimento</a>
+            </div>
         <%
+            // Usuário logado e existe ao menos um atendimento disponível.
             } else {
         %>
-            <form method="post" action="atendimentos_cad.jsp" class="formulario">
+            <form method="post" action="consultas_cad.jsp" class="formulario">
 
+                <%-- 
+                    A lista é montada pelo for logo abaixo, uma opção por atendimento.
+                --%>
                 <div class="grupo grupo-cheio">
-                    <label for="paciente_id">Paciente <span class="obrigatorio">*</span></label>
-                    <select id="paciente_id" name="paciente_id" class="campo" required>
+                    <label for="atendimento_id">Atendimento <span class="obrigatorio">*</span></label>
+                    <select id="atendimento_id" name="atendimento_id" class="campo" required>
                         <option value="">Selecione...</option>
-                        <% for (int i = 0; i <= pacientes.size() - 1; i++) { %>
-                            <option value="<%= pacientes.get(i).getIdPaciente() %>">
-                                <%= pacientes.get(i).getNome() %>
+                        <%-- Repete o bloco para cada atendimento disponível --%>
+                        <% for (Atendimentos a : disponiveis) { %>
+                            <option value="<%= a.getIdAtendimento() %>">
+                                Nº <%= a.getIdAtendimento() %> - <%= a.getNomePaciente() %>
+                                (<%= a.getTipoAtendimento() == null ? "—" : a.getTipoAtendimento() %>,
+                                <%= fmt.format(a.getDataAtendimento()) %>)
                             </option>
                         <% } %>
                     </select>
                 </div>
 
-                <div class="grupo">
-                    <label for="tipo_atendimento">Tipo de atendimento</label>
-                    <select id="tipo_atendimento" name="tipo_atendimento" class="campo">
-                        <option value="Consulta médica">Consulta médica</option>
-                        <option value="Testagem rápida">Testagem rápida</option>
-                        <option value="Aconselhamento">Aconselhamento</option>
-                        <option value="Retirada de resultado">Retirada de resultado</option>
-                        <option value="Retorno">Retorno</option>
-                    </select>
-                </div>
-
-                <div class="grupo">
-                    <label for="prioridade">Prioridade</label>
-                    <select id="prioridade" name="prioridade" class="campo">
-                        <option value="BAIXA">Baixa</option>
-                        <option value="MEDIA" selected>Média</option>
-                        <option value="ALTA">Alta</option>
-                    </select>
+                <div class="grupo grupo-cheio">
+                    <label for="sintomas">Sintomas</label>
+                    <textarea id="sintomas" name="sintomas" class="campo" rows="3"></textarea>
                 </div>
 
                 <div class="grupo grupo-cheio">
-                    <label for="motivo">Motivo</label>
-                    <textarea id="motivo" name="motivo" class="campo" rows="3"></textarea>
+                    <label for="diagnostico">Diagnóstico</label>
+                    <textarea id="diagnostico" name="diagnostico" class="campo" rows="3"></textarea>
                 </div>
 
                 <div class="grupo grupo-cheio">
-                    <label for="observacao">Observação</label>
-                    <textarea id="observacao" name="observacao" class="campo" rows="3"></textarea>
+                    <label for="encaminhamento">Encaminhamento</label>
+                    <textarea id="encaminhamento" name="encaminhamento" class="campo" rows="2"></textarea>
                 </div>
 
-                <p class="formulario-nota">
-                    Responsável pelo atendimento: <b><%= logado.getNome() %></b>
-                </p>
+                <div class="grupo grupo-cheio">
+                    <label for="medicamentos">Medicamentos</label>
+                    <textarea id="medicamentos" name="medicamentos" class="campo" rows="2"></textarea>
+                </div>
+
+                <div class="grupo grupo-cheio">
+                    <label for="observacoes">Observações</label>
+                    <textarea id="observacoes" name="observacoes" class="campo" rows="2"></textarea>
+                </div>
+
+                <div class="grupo">
+                    <label for="retorno">Data de retorno</label>
+                    <input type="date" id="retorno" name="retorno" class="campo">
+                </div>
+
+                <%-- 
+                    PROFISSIONAL
+                    Vem preenchido com o nome de quem está logado, mas pode ser
+                    alterado (por exemplo, se outra pessoa realizou a consulta).
+                --%>
+                <div class="grupo">
+                    <label for="profissional">Profissional</label>
+                    <input type="text" id="profissional" name="profissional" class="campo" maxlength="100"
+                           value="<%= logado.getNome() %>">
+                </div>
+
+                <p class="formulario-nota"><span class="obrigatorio">*</span> Campo obrigatório</p>
 
                 <div class="acoes">
-                    <input type="submit" value="Abrir atendimento" class="botao botao-primario">
+                    <input type="submit" value="Registrar consulta" class="botao botao-primario">
                     <input type="reset" value="Limpar" class="botao botao-secundario">
                 </div>
             </form>
         <%
-            }
+            } 
         %>
-            <div class="menu-voltar">
-                <a href="../index.html">← Voltar ao menu</a>
-            </div>
+            <div class="menu-voltar"><a href="../index.html">← Voltar ao menu</a></div>
         </div>
     </body>
 </html>

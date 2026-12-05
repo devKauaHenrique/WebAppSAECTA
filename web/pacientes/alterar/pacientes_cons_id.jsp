@@ -2,8 +2,13 @@
     Document   : pacientes_cons_id.jsp
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauê Lauredo
+
+    Recebe o ID digitado na tela de busca, consulta o paciente no banco de dados
+    e mostra um formulário já preenchido com os dados atuais para o usuário editar.
+    Ao salvar, os dados são enviados para o pacientes_alt.jsp.
 --%>
 
+<%-- Import das classes usadas --%>
 <%@page import="model.Pacientes"%>
 <%@page import="model.DAO.PacientesDAO"%>
 <%@page import="java.text.SimpleDateFormat"%>
@@ -21,12 +26,17 @@
             <h2>Alterar Paciente</h2>
 
         <%
+            // O try/catch captura qualquer erro (ex.: ID vazio ou inválido)
             try {
+            // Lê o ID enviado pelo formulário da tela de busca
+            // Se o ID não vier ou for inválido, ocorre erro e cai no catch.
             int id = Integer.parseInt(request.getParameter("id_paciente"));
 
+            // Chama o método consultarId() que executa o SELECT do paciente.
             PacientesDAO pacDAO = new PacientesDAO();
             Pacientes pac = pacDAO.consultarId(id);
 
+            // IF e ELSE que confere se o paciente foi encontrado ou não
             if (pac == null || pac.getIdPaciente() == 0) {
         %>
 
@@ -37,24 +47,27 @@
 
         <%
             } else {
-                // O input type="date" exige o formato yyyy-MM-dd
+                // Se for null, usa texto vazio para o campo ficar em branco.
                 String nascimento = pac.getDataNascimento() == null ? ""
                         : new SimpleDateFormat("yyyy-MM-dd").format(pac.getDataNascimento());
+
+                // Formata a data de cadastro como dia/mês/ano hora:minuto:segundo
                 String cadastro = pac.getDataCadastro() == null ? ""
                         : new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(pac.getDataCadastro());
         %>
 
             <form method="post" action="pacientes_alt.jsp" class="formulario">
-                <!-- ID escondido para o UPDATE -->
                 <input type="hidden" name="id_paciente" value="<%= pac.getIdPaciente() %>">
 
                 <div class="grupo grupo-cheio">
+                    <%-- required: o nome é obrigatório; maxlength limita o tamanho do texto --%>
                     <label for="nome">Nome <span class="obrigatorio">*</span></label>
                     <input type="text" id="nome" name="nome" class="campo" maxlength="100"
                            value="<%= pac.getNome() %>" required>
                 </div>
 
                 <div class="grupo grupo-cheio">
+                    <%-- Nos campos opcionais: se o valor for null, deixa o campo vazio (em vez de mostrar "null") --%>
                     <label for="nomeSocial">Nome social</label>
                     <input type="text" id="nomeSocial" name="nomeSocial" class="campo" maxlength="100"
                            value="<%= pac.getNomeSocial() == null ? "" : pac.getNomeSocial() %>">
@@ -62,7 +75,7 @@
 
                 <div class="grupo">
                     <label for="cpf">CPF</label>
-                    <input type="text" id="cpf" name="cpf" class="campo" maxlength="14" inputmode="numeric"
+                    <input type="text" id="cpf" name="cpf" class="campo" maxlength="14"
                            value="<%= pac.getCpf() == null ? "" : pac.getCpf() %>">
                 </div>
 
@@ -75,6 +88,9 @@
                 <div class="grupo">
                     <label for="sexo">Sexo</label>
                     <select id="sexo" name="sexo" class="campo">
+                        <%-- Compara o sexo salvo no banco com cada opção.
+                             Se for igual, escreve "selected" para a opção já vir marcada.
+                             O equalsIgnoreCase ignora maiúsculas/minúsculas e não dá erro se for null. --%>
                         <option value="MASCULINO" <%= "MASCULINO".equalsIgnoreCase(pac.getSexo()) ? "selected" : "" %>>Masculino</option>
                         <option value="FEMININO" <%= "FEMININO".equalsIgnoreCase(pac.getSexo()) ? "selected" : "" %>>Feminino</option>
                         <option value="OUTRO" <%= "OUTRO".equalsIgnoreCase(pac.getSexo()) ? "selected" : "" %>>Outro</option>
@@ -119,12 +135,12 @@
             }
 
         } catch(Exception ex) {
+            // Qualquer erro (ID inválido, falha no banco etc.) mostra a mensagem na tela
         %>
             <div class="mensagem mensagem-erro">Erro: <%= ex %></div>
         <%
         }
         %>
-
             <div class="menu-voltar">
                 <a href="index.html">← Voltar à pesquisa</a>
             </div>

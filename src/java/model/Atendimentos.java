@@ -1,6 +1,6 @@
 /**
-    Document   : Pacientes.java
-    Created on : 02 de dez. de 2026, 20:42:20
+    Document   : Atendimentos.java
+    Created on : 03 de dez. de 2026, 20:42:20
     Author     : Raquel Telles
  */
 package model;

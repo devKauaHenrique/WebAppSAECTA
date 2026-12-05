@@ -2,6 +2,10 @@
     Document   : index.html
     Created on : 30 de nov. de 2026, 15:20:05
     Author     : Kauê Lauredo
+
+    Tela de exclusao de paciente. O usuario digita o ID do paciente que quer
+    excluir e, depois de confirmar, o formulario envia o ID para o pacientes_ex.jsp,
+    que apaga o registro do banco.
 -->
 
 <!DOCTYPE html>
@@ -24,6 +28,7 @@
                   onsubmit="return confirm('Tem certeza que deseja excluir este paciente? Essa ação não pode ser desfeita.');">
 
                 <div class="grupo">
+                    <!-- O atributo "for" faz com que clicar no texto foque o campo de digitar -->
                     <label for="id_paciente">ID do paciente</label>
                     <input type="number" id="id_paciente" name="id_paciente" class="campo" min="1" autofocus required>
                 </div>

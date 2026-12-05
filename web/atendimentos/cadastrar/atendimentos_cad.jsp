@@ -2,8 +2,13 @@
     Document   : atendimentos_cad.jsp
     Created on : 03 de dez. de 2026, 19:39:31
     Author     : Raquel Telles
+
+    Recebe os dados do formulário de abertura de atendimento, grava no banco e mostra o resultado do que foi registrado.
+    - só funciona com usuário logado: o responsável pelo atendimento é o usuário da sessão.
+    - todo atendimento novo nasce com o status ABERTO.
 --%>
 
+<%-- Imports usados nesta página --%>
 <%@page import="model.Usuarios"%>
 <%@page import="model.Atendimentos"%>
 <%@page import="model.DAO.AtendimentosDAO"%>
@@ -23,30 +28,34 @@
             <h2>Abrir Atendimento</h2>
         <%
             request.setCharacterEncoding("UTF-8");
-
+            
+            // Pega da sessão o usuário que fez login (gravado pelo login_valida.jsp).
+            // Se ninguém estiver logado, o resultado é null.
             Usuarios logado = (Usuarios) session.getAttribute("usuarioLogado");
 
+            // Sem login
             if (logado == null) {
                 out.println("<br> <b>Faça login antes de abrir um atendimento.</b> ");
             } else {
-                // Instância objeto
+                 // Cria o objeto Atendimentos com os dados que vieram do formulário.
                 Atendimentos atend = new Atendimentos(
                         0,
-                        Integer.parseInt(request.getParameter("paciente_id")),
-                        logado.getIdUsuario(),
-                        request.getParameter("tipo_atendimento"),
-                        request.getParameter("motivo"),
+                        Integer.parseInt(request.getParameter("paciente_id")),  // ID do paciente
+                        logado.getIdUsuario(),                                  // Responsável (Usuário da sessão)          
+                        request.getParameter("tipo_atendimento"),               // Tipo
+                        request.getParameter("motivo"),                         // Motivo
                         "ABERTO",
-                        request.getParameter("observacao"),
-                        request.getParameter("prioridade"));
-                
-                SimpleDateFormat fmtData     = new SimpleDateFormat("dd/MM/yyyy");
+                        request.getParameter("observacao"),                     // Observação
+                        request.getParameter("prioridade"));                    // Prioridade
+                        
+                // Formato de data
                 SimpleDateFormat fmtDataHora = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
 
-                // Abrir/Gravar atendimento
+                // O método cadastrar() executa o INSERT
                 AtendimentosDAO atendDAO = new AtendimentosDAO();
                 boolean abriu = atendDAO.cadastrar(atend);
                 
+                // Se gravou, busca o atendimento de volta pelo ID gerado.
                 if (abriu) {
                     atend = atendDAO.consultarId(atend.getIdAtendimento());
                 }
@@ -62,7 +71,9 @@
                     }
                 %>
                 
-                <%-- Todos os dados exibidos, exceto id, senha e data do cadastro --%>
+                <<%-- 
+                    campo == null ? "—" : campo  significa: se o campo estiver vazio, mostra um traço; senão, mostra o valor.
+                --%>
                 <dl class="dados">
                     <dt>Paciente:</dt>
                     <dd><%= atend.getNomePaciente()%></dd>
@@ -82,6 +93,7 @@
                     <dt>Observação:</dt>
                     <dd><%= atend.getObservacao() == null ? "—" : atend.getObservacao() %></dd>
 
+                    <%-- A data só aparece se o atendimento foi gravado --%>
                     <% if (abriu && atend.getDataAtendimento() != null) { %>
                     <dt>Data do Atendimento:</dt>
                     <dd><%= fmtDataHora.format(atend.getDataAtendimento()) %></dd>
